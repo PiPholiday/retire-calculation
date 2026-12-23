@@ -110,12 +110,20 @@ with sync_playwright() as pw:
     # ---- 退休試算 ----
     p = open_page(b, INDEX, "parents-retire-v1", retire_state())
     k = text(p, "#kpis")
-    check("最多可花：120 萬撐 10 年＝每月 10,000", "10,000 元" in k, k)
-    check("安心花法：沒有股票打 8 折", "8 折" in k and "0.8" in k, k)
+    check("照平均走：120 萬撐 10 年＝每月 10,000", "10,000 元" in k, k)
+    # 保守版股票每年少 2 個百分點：全部放股票、填 2% 就等於不賺不賠，答案和下面只有活存的一樣是 9,800
+    ks = text(open_page(b, INDEX, "parents-retire-v1", retire_state(cash="", stock=1200000, rStock=2)), "#kpis")
+    check("建議花費：股票少算 2 個百分點", "9,800 元" in ks, ks)
+    # 保守版物價每年多 0.3%：1 ＋ 1.003 ＋ … ＋ 1.003^9 ＝ 10.136，120 萬 ÷ 12 ÷ 10.136 ＝ 9,866，取到百元
+    check("建議花費：保守版每月 9,800", "9,800 元" in k, k)
+    check("股市很差：沒有股票打 8 折＝8,000", "每月 8,000 元以內" in k, k)
+    v = text(p, "#verdict")
+    check("結論：只有照平均走才夠時，寫勉強夠用", "勉強夠用" in v and "降到 每月 9,800 元" in v, v)
     check("退休試算完全不連網", p.outside == [], p.outside)
 
     p = open_page(b, INDEX, "parents-retire-v1", retire_state(cash=200000, stock=1000000))
     a = text(p, "#alerts")
+    check("有股票才提醒大跌隔年少花 1 成", "少花 1 成" in text(p, "#kpis") and "少花 1 成" not in k, k)
     check("股票比例高：有提醒，而且連到再平衡", p.locator("#alerts a[href='rebalance.html']").count() == 1, a)
 
     lp = retire_state()["lp"]
@@ -123,6 +131,45 @@ with sync_playwright() as pw:
     p = open_page(b, INDEX, "parents-retire-v1", retire_state(lp=lp))
     check("勞保：45,800 × 30 年 × 1.55% ＝ 21,297", "21,297" in text(p, "#lpWrap"), text(p, "#lpWrap"))
 
+    # 提早退休要扣勞保年資。60 歲、每月花 2 萬、0 利率、算到 75 歲，原定 65 歲退休、年資 30 年。
+    # 現在就退休：年資剩 25 年，月領 17,748，領勞保後每年補（20,000－17,748）× 12 ＝ 27,024
+    # 物價每年 0.3%：前 5 年 24 萬 × 5.030 ＋ 後 10 年 27,024 × 10.289 ＝ 約 1,485,300（照平均走只要 1,470,240）
+    for cash, ok in ((1480000, False), (1490000, True)):
+        p = open_page(b, INDEX, "parents-retire-v1", retire_state(dadAge=60, dadRet=65, cash=cash, expPre=20000, lp=lp))
+        v = text(p, "#verdict")
+        check(f"提早退休：{cash:,} 元{'夠' if ok else '不夠'}現在就退休", ("現在就退休" in v) == ok, v)
+
+    p = open_page(b, INDEX, "parents-retire-v1", retire_state(cash=1000000, expPre=24000, lp=lp, endAge="", rCash="", rTd="", rStock="", inf=""))
+    check("股市很差：不低於已經在領的勞保 21,297", "每月 21,200 元以內" in text(p, "#kpis"), text(p, "#kpis"))
+
+    p = open_page(b, INDEX, "parents-retire-v1", retire_state())
+    n = p.locator("#book li").count()
+    p.click("#bookAll")
+    check("存摺內頁：每年都列＝10 筆", n < 10 and p.locator("#book li").count() == 10, n)
+    p.click("#clearAll")
+    check("清空：按一次還在", p.locator("#cash").input_value() == "1,200,000")
+    p.click("#clearAll")
+    check("清空：按兩次才清掉", p.locator("#cash").input_value() == "")
+
+    p = open_page(b, REBAL, "rebalance-v3", rebal_state())
+    check("匯率：舊資料沒有填寫日期也能用", "不知道是哪天" in text(p, "#fxSt") and p.locator("#fx").input_value() == "30", text(p, "#fxSt"))
+
+    # ---- 版面 ----
+    TOPS = "ids => new Set(ids.map(i => Math.round(document.getElementById(i).getBoundingClientRect().top))).size"
+    p = open_page(b, INDEX, "parents-retire-v1", retire_state(mode="couple", momAge=60, momRet=65), width=860)
+    check("對齊：存款、定存、股票三格同高", p.evaluate(TOPS, ["cash", "td", "stock"]) == 1)
+    check("對齊：預備金和另外留下的錢同高", p.evaluate("()=>{document.getElementById('more').open=true}") is None
+          and p.evaluate(TOPS, ["reserve", "legacy"]) == 1)
+    p = open_page(b, INDEX, "parents-retire-v1", retire_state(lp=lp), width=360)
+    check("對齊：手機上兩個年齡同一排", p.evaluate(TOPS, ["dadAge", "dadRet"]) == 1)
+    has_how = "()=>{const l=JSON.parse(localStorage.getItem('parents-retire-v1')).lp.dad;return l.has+'/'+l.how}"
+    got = []
+    for v in ("no", "known", "est"):
+        p.click(f"#lpWrap .src [data-v={v}]")
+        p.wait_for_timeout(500)
+        got.append(p.evaluate(has_how) + "/" + str(p.locator("#lpWrap .lpbody").is_visible()))
+    check("勞保三選一：存法跟以前一樣", got == ["no/est/False", "yes/known/True", "yes/est/True"], got)
+    check("勞保三選一：切回估算，數字還在", "21,297" in text(p, "#lpWrap"), text(p, "#lpWrap"))
     # ---- 兩頁共通 ----
     for name, url, key, st in (("退休試算", INDEX, "parents-retire-v1", retire_state(cash=200000, stock=1000000)),
                                ("再平衡", REBAL, "rebalance-v3", rebal_state())):

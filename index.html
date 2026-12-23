@@ -6,22 +6,22 @@
 <title>退休金試算</title>
 <style>
 :root{
-  --bg:#f6f3ee; --card:#fffdf9; --ink:#2b2622; --mute:#6f675f; --line:#e4ddd2;
-  --accent:#2f6f5e; --accent-soft:#e3efe9; --warn:#b4541f; --warn-soft:#fbeadf; --ok:#2f7d4f;
-  --c1:#3b7dd8; --c2:#d99a2b; --c3:#2f8f6f; --res:#a8433a;
-  --input:#ffffff;
+  --bg:#ddaebb; --card:#ffffff; --ink:#1f2452; --mute:#565b85; --line:#c9cdea;
+  --accent:#2b3488; --on-accent:#fff; --accent-soft:#eef0ff; --warn:#a80f3c; --warn-soft:#ffe3ea; --ok:#2f7d4f;
+  --c1:#7fa6ea; --c2:#e3a33a; --c3:#2b3488; --res:#c4205a;
+  --input:#f6f7ff;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#1b1a18; --card:#25231f; --ink:#f0ebe4; --mute:#aaa196; --line:#3a3630;
-    --accent:#6cc2a6; --accent-soft:#233a33; --warn:#f0965f; --warn-soft:#3d2a1f; --ok:#79cf96;
-    --c1:#6ea8f0; --c2:#e9b65a; --c3:#5fc29c; --res:#e07b70; --input:#1f1d1a;
+    --bg:#2b1a26; --card:#1b1c33; --ink:#eceeff; --mute:#b4b8dc; --line:#3c3f6b;
+    --accent:#c9ceff; --on-accent:#171a3d; --accent-soft:#25274a; --warn:#ffb0c6; --warn-soft:#4a1a2c; --ok:#79cf96;
+    --c1:#7fa6ea; --c2:#e9b65a; --c3:#aab2ff; --res:#ff9dbd; --input:#25274a;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#1b1a18; --card:#25231f; --ink:#f0ebe4; --mute:#aaa196; --line:#3a3630;
-  --accent:#6cc2a6; --accent-soft:#233a33; --warn:#f0965f; --warn-soft:#3d2a1f; --ok:#79cf96;
-  --c1:#6ea8f0; --c2:#e9b65a; --c3:#5fc29c; --res:#e07b70; --input:#1f1d1a;
+  --bg:#2b1a26; --card:#1b1c33; --ink:#eceeff; --mute:#b4b8dc; --line:#3c3f6b;
+  --accent:#c9ceff; --on-accent:#171a3d; --accent-soft:#25274a; --warn:#ffb0c6; --warn-soft:#4a1a2c; --ok:#79cf96;
+  --c1:#7fa6ea; --c2:#e9b65a; --c3:#aab2ff; --res:#ff9dbd; --input:#25274a;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -33,7 +33,7 @@ h1{font-size:1.75rem;margin:0 0 4px;letter-spacing:.02em}
 .privacy b{color:var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-bottom:16px}
 .step{display:flex;align-items:center;gap:10px;margin:0 0 4px}
-.step .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1rem}
+.step .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:1rem}
 .step h2{font-size:1.25rem;margin:0}
 .hint{color:var(--mute);font-size:.92rem;margin:0 0 14px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
@@ -49,7 +49,7 @@ input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--accent) 35%,t
 .wan{font-size:.85rem;color:var(--mute);min-height:1.2em;margin-top:2px;text-align:right}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
 .seg button{font:inherit;font-size:.95rem;border:0;background:transparent;color:var(--mute);padding:8px 12px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
 .rows{display:flex;flex-direction:column;gap:12px}
 .row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
 .row .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -60,7 +60,7 @@ input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--accent) 35%,t
 .row .meta label span{font-size:.85rem}
 .addbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .btn{font:inherit;font-size:.98rem;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer;font-weight:600}
-.btn.solid{background:var(--accent);color:#fff}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
 .btn.ghost{border-color:var(--line);color:var(--mute);font-weight:500}
 details.adv{margin-top:6px}
 details.adv summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0;min-height:44px;display:flex;align-items:center}
@@ -68,6 +68,7 @@ details.adv summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6
 .verdict{border-radius:12px;padding:16px;margin:8px 0 16px;font-size:1.08rem}
 .verdict.good{background:var(--accent-soft)}
 .verdict.bad{background:var(--warn-soft)}
+.verdict.mid{background:var(--warn-soft)}
 .verdict b.big{display:block;font-size:1.45rem;margin-bottom:4px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:16px}
 .kpi{border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -124,9 +125,95 @@ tr.neg td{color:var(--warn)}
 .linkbtn{font:inherit;font-size:.95rem;background:none;border:0;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0;min-height:44px;text-align:left}
 .pnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .pnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute);text-decoration:none;font-size:.95rem;background:var(--card)}
-.pnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 .alert a{color:var(--accent);font-weight:600}
 .banner{background:var(--warn-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.95rem}
+/* 存摺外觀（兩頁共用，改一頁時另一頁也要改） */
+/* 數字用 DotGothic16 的部分字元，SIL Open Font License 1.1，Copyright The DotGothic16 Project Authors */
+@font-face{font-family:Dot;src:url(data:font/woff2;base64,d09GMgABAAAAAAZ4ABAAAAAAERwAAAYiAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFWGx4cSAZgAFQRCAqULJELC0AAATYCJANeBCAFhCIHIBckGGIbIg7IxH/Kqb3RyFBJhiQlUIGcsAo03ykrToEDgFbcJamEpyU6ERZOjLdlKrP+fq1V8SZa7SRCqCSTVPG3638FU/m7dz4dsyghinmolwKJGMgRk+Gy174624tnJKUhz0SZY8AA1MOPfZDhnTFrzhJMqHneasWIBquuBSMaq9qbMKGlqr0KE1qrEu0YAS9653HIiGAEhmDgibN0Wm90RxgaGEpF/yPGj4JhOMqFvdx/vN3NTvmvcr+E3FRTX91UU59oqq3rsDra2sMOVtAf/cECVvghMxS6bkXeSHsg0gi9w56xEjnwU6oZZOfsD/UiDCkHXLCrL/MT7EV46qWtUmFXyK/0WDly2IwmSeqGGbsa7Q1+H5r7fPjwilkF+YuRC319Gu90NxevkjczvTIZHnwDSP15CgDdMpLSwAGIKzitO2TkAtDgT8ZkHRmYuHD6+jRTXTrSkHVwivun+5377Vfn7H98sNlgBua6UEo0aO1M7Bh48XPF8nAKkkvBQy0Gs0s6WHK8u2IJvltPlMPhcFiR5e6aNzKmpzJimNZzmKahUdaz5Jmhy4PtkDfYwtShvwZVWOqqPAogVt4SFJTIbc9UyS5FDgD9WEkAWkG7skDx3A8crnIOBhVAZaqnP0VuUZjqVQo4KV6CwFRUCXOQE5QLVAOMJDNeNky4SWWq3LgarYZzqvTguJsHoElCkiSAm5AQseptnIEJuEBjAf1ygV4jtcol/otUSGK4RjK4fZ7WxhKm8s40SYUdQlCuX0yKJge1GlNMw1vUxDSuKilEADkYokoaAlI6BcVoATSODkl5lmlvsA9CTFzinItQBTNIXGZLCrehMJuFIhKD0fJLhVAommlBm6kIM/tDhr+eisdAlyAns4dER2wEmfGyUYWboCLYuBpeFOBU6cFxd0BSuCYkaQK4Cez9pnLbeimD1BJsAVcl/bKt10it1lUfQGtNTKGRDG4/kFZU9dY5gilMg+I72nnt/LVt4wU5gij+d5xIOCR22UQOCaPCILKJRDx6V5DzhMRRu1GhO1an3iaK40hBZMEJGbRx43EcacYwadiKvBWgTzbiSSiujI6PEoljQhCNJxLRYwiZPVtsY4fg7m0khiD5jG0ey8xDv/+iVFshbTtfuzt27GXOxxA1qeErK7aPs2FjzBEcTttqduftpqd2YptEw0GdFWCfRPe2ybZwhCPErGZhihWzVrS1zv4o55Q3WP3NGKErbFMo9mClOSZidCWJR2mpcpPp0OxdJpAWSYmXX8Gbn4g9tJscMhLmvo3kiN20m/aafSh3ZxBFj+kuubvCXPM2IcZZhgOF2oJtBnVpiuYmu/MuI4p0/rKIIHQ72n2nufNnsm26Ms78zBz70eXdeceJGNHObfeEQ1GHNsVQNtwyxuTaxn3zPuVRhEy6Z94znNyxhjVV0KaYczkeJzOPDFph7o5HxpmpN4yI0WEbl43BxmXDfMG4bAw2LhudY+PxOBpufjgq+nw9tl2RnJLdXl3glR7tqjE5Ze016nFrSRtEzT1cPjmlvR1jdivwmj5UMWaGYQL070DGxGGCVtxVNNjIYSx2l8nFbmJ93j70Hr9aEZpyx6/y80XjL9WkOJ9/pz3Sczfz87yzEN6MiPCokzc//QNA3Mp9yM9nOZGBMD8Ph92exm4jym5jsnPu7/4mLK2lHYN6fh6DOukDBrIleAelEGrwIOxEd/TPeNRyrAEA/KjP2nj5P2D1ITzeaRh64j+NhCB+0HBMwbsaGSPwjMaDvijVeDEC47hg53qgEQkk0IkuTEImMjvja2ChCZ1IjH0z0MW14nUdsNCATMzHLMzBDHQggdmd7zWiCTXIxjikYxHq0IDlaEUVLCxDXQHev6UD7dCRjQxkIwtZneh0jPpTTMYsFCAfizE5rMqBEfTB09GBTjxvFTUkoVNHDrKWe6djCRpRB13naQtgoQPNqEONV+VULL8JSdq+CzpGpZVrAFS3LUc1MlCDDrQhE/WJqUzgWS+upSunn66kC5mhKzMxOq/P7e/ovosczGazMNjtpxo///G2hy6ffApfiin8vHSSn5fy3VygbOlcGnUgu807EcVk3/54Ez7KUv8R) format("woff2")}
+.cover{background:#2b3488;color:#fff;border-radius:6px 6px 0 0;padding:24px 20px 20px}
+.cover h1{font-size:2.1rem;font-weight:900;letter-spacing:.06em;line-height:1.2}
+.cover .lead{color:#fff;margin:6px 0 0}
+.cover + .privacy{border-radius:0 0 6px 6px;margin:0 0 20px}
+.card{border:0;border-radius:6px}
+.result{border:0}
+.step .n{display:none}
+.pnav a,.btn,.seg,input,select{border-radius:5px}
+.row,.who,.lpbox,.kpi,.verdict,.alert,.tw,.lpres,.lpwarn,.suggest,.ltcbox{border-radius:5px}
+.alert{border-left:0}.alert .ic{display:none}
+.kpi .v{font-family:Dot,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:400}
+.kpi.safe{order:-1;background:var(--accent-soft);border-color:transparent}
+.more{padding:0}
+.more>summary{cursor:pointer;padding:18px;font-size:1.25rem;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"打開";font-size:.95rem;color:var(--accent);border:1.5px solid var(--accent);border-radius:5px;padding:6px 14px;flex:none}
+.more[open]>summary::after{content:"收起"}
+.more small{display:block;font-size:.92rem;font-weight:400;color:var(--mute)}
+.more .in{padding:0 18px 20px}
+.more h3{font-size:1.1rem;margin:22px 0 4px;padding-top:18px;border-top:1px dashed var(--line)}
+.bookhd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 10px;padding-top:18px;border-top:3px double var(--line)}
+.bookhd h3{margin:0;font-size:1.25rem}
+.bookhd div{display:flex;gap:8px;flex-wrap:wrap}
+#book{list-style:none;margin:0 -18px 8px;padding:0}
+#book li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:9px 18px;border-top:1px solid var(--line)}
+#book li:nth-child(odd){background:var(--accent-soft)}
+#book .a{font-weight:700}
+#book .bal{font-family:Dot,ui-monospace,Consolas,monospace;font-size:1.3rem;text-align:right;white-space:nowrap}
+#book .c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;color:var(--mute);font-size:.92rem}
+#book .st{display:inline-block;margin:2px 0 2px 10px;padding:0 12px;border:2px solid var(--res);border-radius:99px;color:var(--res);font-weight:900;font-size:.9rem;transform:rotate(-4deg)}
+#book li.x{background:var(--warn-soft);color:var(--warn)}#book li.x .c{color:inherit}
+#book li.new{animation:pr .2s steps(5)}
+@keyframes pr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* 精簡版面（兩頁共用） */
+.card:not(.more){padding:18px}
+.pi .act.hold{display:block;border:0;padding:0}
+label.f{margin-bottom:0}
+.grid2{gap:12px 14px}
+label.f:has(>.wan){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;align-content:start;column-gap:8px}
+label.f>.wan{grid-area:1/2;margin:0 0 4px;min-height:0;white-space:nowrap}
+label.f>.money{grid-column:1/-1}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 24px}
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+.kpi .v{font-size:1.35rem;text-align:right}
+.kpi .s{grid-column:1/-1}
+.kpi.safe{display:block;grid-column:1/-1;border:0;border-radius:5px;padding:14px;margin-bottom:6px}
+.kpi.safe .v{font-size:1.7rem;text-align:left}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:end}
+div.who,.lpbox,.row{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 0;margin:0}
+div.who h3{margin:0 0 4px}div.who h3:empty{display:none}
+#p1box{border-top:0;padding-top:0}
+.names label:last-child{grid-column:1/-1}
+.lpbox+.lpbox{margin-top:16px}
+.lphd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.lpbox .lphd h3{margin:0}
+.lpbox .grid3{grid-template-columns:1fr 1.3fr}
+.lpbox .grid3 label:first-child{grid-column:1/-1}
+.lpbox .knownw{grid-template-columns:1.2fr 1fr}
+.lpbox .knownw label:first-child{grid-column:auto}
+.lpbox select{padding-right:4px}
+.lpres,.lpwarn{padding:8px 12px}
+input:not([type=checkbox]),select{height:50px}
+.rows{gap:16px}
+.row .del{align-self:center}
+.row .top{margin:0 0 8px}
+.row .top .whow{flex:0 0 7em}.row .top .whow>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.row .meta{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;margin-top:8px}
+.row .meta input,.row .meta select{padding:10px 8px}
+.rfoot{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--mute);margin-top:4px}
+.rfoot .wan{margin:0 0 0 auto;min-height:0}
+@media(min-width:640px){
+  #p2box{border-top:0;padding-top:0}
+  .lpbox .grid3{grid-template-columns:1.2fr 1fr 1fr}
+  .lpbox .grid3 label:first-child{grid-column:auto}
+  .lpbox .knownw{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  .row .top{display:contents}
+  .row .name{flex:1 1 0;min-width:0}.row .money{flex:1.3 1 0;min-width:0}
+  .row .del{order:1}.row .meta,.row .rfoot{order:2;flex:1 1 100%;margin-top:0}
+  .names{grid-template-columns:repeat(3,minmax(0,1fr))}.names label:last-child{grid-column:auto}
+  .rates{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){#book li.new{animation:none}}
 @media print{
   body{background:#fff;font-size:13px}
   .card{break-inside:avoid;border-color:#ccc}
@@ -141,109 +228,107 @@ tr.neg td{color:var(--warn)}
     <a href="index.html" aria-current="page">退休金試算</a>
     <a href="rebalance.html">資產再平衡</a>
   </nav>
-  <div class="hdr">
-    <h1>退休金試算</h1>
-    <button class="gear noprint" id="gearBtn" type="button" aria-expanded="false" aria-controls="advPanel" aria-label="進階設定" title="進階設定">⚙</button>
-  </div>
-  <p class="lead">填好現在的存款、收入和支出，看看錢夠不夠用到 <span class="ea">95</span> 歲，以及退休後每個月可以花多少。一個人或兩個人（夫妻、伴侶）都能算。</p>
-  <section class="card noprint" id="advPanel" hidden>
-    <div class="step"><span class="n">⚙</span><h2>進階設定</h2></div>
-    <p class="hint">想算得更保守，可以把歲數調高；家族比較長壽也建議調高。</p>
-    <div class="grid2">
-      <label class="f"><span>試算到幾歲</span><input id="endAge" type="number" inputmode="numeric" min="70" max="110"></label>
-    </div>
-  </section>
-
-  <div class="privacy">🔒<div><b>資料不會上傳。</b>這個檔案沒有連網，所有計算都在這台手機或電腦上完成。填的數字只會存在這台裝置，方便下次打開。</div></div>
+  <header class="cover">
+    <h1>退休存摺</h1>
+    <p class="lead">先填幾題，看看錢夠不夠用到 <span class="ea">95</span> 歲，退休後每個月可以花多少。</p>
+  </header>
+  <div class="privacy"><div><b>資料不會上傳。</b>這個檔案沒有連網，所有計算都在這台手機或電腦上完成。填的數字只會存在這台裝置，方便下次打開。</div></div>
 
 
 
   <!-- 1 -->
   <section class="card">
-    <div class="step"><span class="n">1</span><h2>人數、名字與年紀</h2></div>
+    <div class="step"><span class="n">1</span><h2>你幾歲、想幾歲退休</h2></div>
     <div class="seg modeseg" data-seg="mode" style="margin:6px 0 10px">
       <button type="button" data-v="single">單人</button><button type="button" data-v="couple">雙人（合併計算）</button>
     </div>
     <p class="hint" id="hint1"></p>
     <div class="grid2">
-      <div class="who" id="p1box">
-        <label class="f"><span>名字或稱呼</span><input id="name1" placeholder="(成員 1)" maxlength="10"></label>
+      <div class="who" id="p1box"><h3 id="p1h"></h3><div class="pair">
         <label class="f"><span>現在幾歲</span><input id="dadAge" type="number" inputmode="numeric" min="20" max="94"></label>
-        <label class="f"><span>預計幾歲退休</span><input id="dadRet" type="number" inputmode="numeric" min="20" max="94"></label>
-      </div>
-      <div class="who" id="p2box">
-        <label class="f"><span>名字或稱呼</span><input id="name2" placeholder="(成員 2)" maxlength="10"></label>
+        <label class="f"><span>想幾歲退休</span><input id="dadRet" type="number" inputmode="numeric" min="20" max="94"></label>
+      </div></div>
+      <div class="who" id="p2box"><h3 id="p2h"></h3><div class="pair">
         <label class="f"><span>現在幾歲</span><input id="momAge" type="number" inputmode="numeric" min="20" max="94"></label>
-        <label class="f"><span>預計幾歲退休</span><input id="momRet" type="number" inputmode="numeric" min="20" max="94"></label>
-      </div>
+        <label class="f"><span>想幾歲退休</span><input id="momRet" type="number" inputmode="numeric" min="20" max="94"></label>
+      </div></div>
     </div>
   </section>
 
   <!-- 2 -->
   <section class="card">
-    <div class="step"><span class="n">2</span><h2>現在的存款與投資</h2></div>
-    <p class="hint" id="hint2">可以打開銀行和證券 App 一項一項加總。</p>
+    <div class="step"><span class="n">2</span><h2>現在有多少錢</h2></div>
+    <p class="hint" id="hint2"></p>
     <div class="grid2">
-      <label class="f"><span>活存（所有銀行活期存款）</span><div class="money"><input data-money id="cash" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="cash"></div></label>
-      <label class="f"><span>定存</span><div class="money"><input data-money id="td" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="td"></div></label>
-      <label class="f"><span>股票／基金（現在的市值）</span><div class="money"><input data-money id="stock" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="stock"></div></label>
+      <label class="f"><span>活期存款</span><div class="money"><input data-money id="cash" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="cash"></div></label>
+      <label class="f"><span>定期存款</span><div class="money"><input data-money id="td" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="td"></div></label>
+      <label class="f"><span>股票、ETF、基金</span><div class="money"><input data-money id="stock" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="stock"></div></label>
     </div>
   </section>
 
   <!-- 3 -->
   <section class="card">
     <div class="step"><span class="n">3</span><h2>勞保年金</h2></div>
-    <p class="hint">退休後最重要的收入，一定要填。依目前規定，年資滿 15 年才能按月領，最早 60 歲可以領，65 歲領全額；每提早 1 年少 4%，每延後 1 年多 4%。不知道年資，可以用勞保局網站或 App 查詢。</p>
+    <p class="hint">勞保局每月發的年金，跟公司提撥的勞退是兩筆錢。<b>年資要算到退休那天</b>：現在 15 年，還要工作 20 年，就選 35 年。</p>
     <div id="lpWrap"></div>
+    <details class="adv"><summary>不確定怎麼選？ ▾</summary>
+      <ul class="notes" style="margin:0">
+        <li>月投保薪資不一定等於實領薪水。用退休前最高 5 年的平均來選，不確定就選最接近的。</li>
+        <li>年資和投保薪資，都可以用勞保局網站或 App 查。</li>
+        <li>年資滿 15 年才能按月領。最早 60 歲可以領，65 歲領全額；每提早 1 年少 4%，每延後 1 年多 4%。</li>
+      </ul>
+    </details>
   </section>
 
   <!-- 4 -->
   <section class="card">
-    <div class="step"><span class="n">4</span><h2>其他收入</h2></div>
+    <div class="step"><span class="n">4</span><h2>薪水和其他收入</h2></div>
     <p class="hint">請填<b>每月實際入帳</b>的金額（已扣稅、勞健保）。薪水會在退休那年自動停止。勞退月領、房租等退休後的收入，也填在這裡並設定從幾歲開始。</p>
     <div class="rows" id="incomes"></div>
     <div class="addbar">
       <button class="btn" type="button" data-add="work">＋ 薪水</button>
-      <button class="btn" type="button" data-add="other">＋ 其他收入（勞退月領、房租…）</button>
+      <button class="btn" type="button" data-add="other">＋ 其他收入</button>
     </div>
   </section>
 
   <!-- 5 -->
   <section class="card">
-    <div class="step"><span class="n">5</span><h2>支出</h2></div>
+    <div class="step"><span class="n">5</span><h2>每個月花多少</h2></div>
     <p class="hint" id="hint4"></p>
     <div class="grid2">
       <div>
-        <label class="f"><span>退休前的支出</span>
+        <label class="f"><span>現在的生活費</span>
           <div class="money"><input data-money id="expPre" inputmode="numeric"><div class="seg" data-seg="expPreUnit"><button type="button" data-v="m">每月</button><button type="button" data-v="y">每年</button></div></div>
           <div class="wan" data-wan="expPre"></div></label>
       </div>
       <div>
-        <label class="f"><span>退休後的支出（不填＝跟退休前一樣）</span>
+        <label class="f"><span>退休後的生活費</span>
           <div class="money"><input data-money id="expPost" inputmode="numeric"><div class="seg" data-seg="expPostUnit"><button type="button" data-v="m">每月</button><button type="button" data-v="y">每年</button></div></div>
           <div class="wan" data-wan="expPost"></div></label>
       </div>
     </div>
-    <h3 class="subh">特定期間的支出</h3>
+  </section>
+
+  <!-- 想算更準 -->
+  <details class="card more" id="more">
+    <summary><span>想算更準<small id="moreUsed">可以不填：房貸、定期定額、醫療預備金、利率</small></span></summary>
+    <div class="in">
+    <h3>特定期間的支出</h3>
     <p class="hint">只付一段時間的錢，例如房貸、保險費、孝親費。<b>這些不要重複算進上面的生活支出。</b></p>
     <div class="rows" id="exps"></div>
     <div class="addbar"><button class="btn" type="button" id="addExp">＋ 新增特定期間的支出</button></div>
-    <h3 class="subh">定期定額／儲蓄</h3>
+    <h3>定期定額／儲蓄</h3>
     <p class="hint">每月從活存轉去買股票或存定存的錢，從現在<b>存到退休那年為止</b>。活存會先留 6 個月支出，收入扣掉支出後不夠存時，有多少存多少，不會為了存錢去賣股票或解定存。</p>
     <div class="rows" id="saves"></div>
     <div class="addbar"><button class="btn" type="button" id="addSave">＋ 新增定期定額／儲蓄</button></div>
-  </section>
-
-  <!-- 6 -->
-  <section class="card">
-    <div class="step"><span class="n">6</span><h2>保留的錢與假設</h2></div>
+    <h3>要保留的錢</h3>
     <p class="hint">醫療／長照預備金會一直留著不拿來花，所以試算比較保守。</p>
     <div class="grid2">
       <div>
         <label class="f" style="margin-bottom:0"><span>醫療／長照預備金</span><div class="money"><input data-money id="reserve" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="reserve"></div></label>
         <button class="linkbtn noprint" type="button" id="ltcToggle" aria-expanded="false">不知道怎麼填？幫我估算 ▾</button>
       </div>
-      <label class="f"><span><span class="ea">95</span> 歲時想再多留下的錢（給子女或備用）</span><div class="money"><input data-money id="legacy" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="legacy"></div></label>
+      <label class="f"><span><span class="ea">95</span> 歲時想另外留下的錢</span><div class="money"><input data-money id="legacy" inputmode="numeric"><span>元</span></div><div class="wan" data-wan="legacy"></div></label>
     </div>
     <div class="ltcbox noprint" id="ltcBox" hidden>
       <ul class="facts">
@@ -264,22 +349,33 @@ tr.neg td{color:var(--warn)}
     </div>
     <details class="adv">
       <summary>利率、報酬率與通膨（空白就用預設值）</summary>
-      <div class="grid2" style="margin-top:8px">
-        <label class="f"><span>活存年利率 %</span><input id="rCash" type="number" step="0.1" inputmode="decimal"></label>
-        <label class="f"><span>定存年利率 %</span><input id="rTd" type="number" step="0.1" inputmode="decimal"></label>
-        <label class="f"><span>股票平均年報酬 %</span><input id="rStock" type="number" step="0.5" inputmode="decimal"></label>
-        <label class="f"><span>通膨（物價每年上漲）%</span><input id="inf" type="number" step="0.1" inputmode="decimal"></label>
+      <div class="pair rates" style="margin:8px 0">
+        <label class="f"><span>活存利率 %</span><input id="rCash" type="number" step="0.1" inputmode="decimal"></label>
+        <label class="f"><span>定存利率 %</span><input id="rTd" type="number" step="0.1" inputmode="decimal"></label>
+        <label class="f"><span>股票年報酬 %</span><input id="rStock" type="number" step="0.5" inputmode="decimal"></label>
+        <label class="f"><span>通膨 %</span><input id="inf" type="number" step="0.1" inputmode="decimal"></label>
       </div>
-      <p class="hint" style="margin:0">收入、支出、預備金都會跟著通膨每年調高。股票報酬是長期平均，實際每年會有漲有跌。</p>
+      <p class="hint" style="margin:0">收入、支出、預備金都會跟著通膨每年調高。股票和通膨請填長期平均；算結論時會自動抓保守一點（股票減 2.5%、通膨加 0.3%），不用自己先打折。</p>
     </details>
-  </section>
+    <h3>稱呼和試算歲數</h3>
+    <div class="pair names">
+      <label class="f"><span>你的稱呼</span><input id="name1" placeholder="(成員 1)" maxlength="10"></label>
+      <label class="f" id="n2lab"><span>另一位的稱呼</span><input id="name2" placeholder="(成員 2)" maxlength="10"></label>
+      <label class="f"><span>試算到幾歲（長壽可調高）</span><input id="endAge" type="number" inputmode="numeric" min="70" max="110"></label>
+    </div>
+    </div>
+  </details>
 
   <!-- result -->
   <section class="card result" id="result">
     <div class="step"><span class="n">✓</span><h2>試算結果</h2></div>
     <div id="verdict" class="verdict"></div>
-    <div class="alerts" id="alerts"></div>
     <div class="kpis" id="kpis"></div>
+
+    <div class="bookhd"><h3>存摺內頁</h3><div class="noprint"><button class="btn" type="button" id="bookAll" aria-pressed="false">每年都列</button><button class="btn solid" type="button" id="bookGo">刷簿子</button></div></div>
+    <p class="hint" id="bookHint" style="margin-bottom:8px"></p>
+    <ol id="book"></ol>
+    <div class="alerts" id="alerts"></div>
 
     <h3 class="sec">資產變化</h3>
     <label class="toggle noprint"><input type="checkbox" id="realToggle" checked>換算成今天的錢（扣掉通膨，比較好比較）</label>
@@ -291,8 +387,9 @@ tr.neg td{color:var(--warn)}
       <span><i style="background:var(--res)"></i>預備金（不動用）</span>
     </div>
 
+    <details class="adv" id="tables"><summary>看完整表格</summary>
     <h3 class="sec">每 5 年的資產</h3>
-    <p class="hint" style="margin-bottom:8px">照「步驟 5」填的支出過日子。活存每年至少留 6 個月的支出（生活費＋特定期間的支出），不夠時依序從定存、股票補。<span id="axisNote"></span></p>
+    <p class="hint" style="margin-bottom:8px">照上面填的支出過日子。活存每年至少留 6 個月的支出（生活費＋特定期間的支出），不夠時依序從定存、股票補。<span id="axisNote"></span></p>
     <div class="tw"><table id="tblAssets"></table></div>
 
     <h3 class="sec">退休後每年、每月可以花多少</h3>
@@ -301,11 +398,13 @@ tr.neg td{color:var(--warn)}
       <div class="seg"><button type="button" data-v="zero" aria-pressed="true">花到 <span class="ea">95</span> 歲剛好用完</button><button type="button" data-v="keep" aria-pressed="false"><span class="ea">95</span> 歲時保留一筆</button></div>
     </div>
     <div class="tw scroll"><table id="tblSpend"></table></div>
+    </details>
 
     <h3 class="sec">補充說明</h3>
     <ul class="notes" id="notes"></ul>
     <ul class="notes">
-      <li>這是簡化的試算：股票用長期平均報酬計算，沒有算稅、手續費和每年的漲跌，實際結果會有出入。</li>
+      <li>這是簡化的試算：股票用固定的保守報酬計算，沒有算稅、手續費和每年的漲跌，實際結果會有出入。</li>
+      <li>「大約七八成的情況撐得到」是用虛構的人模擬的，假設股票長期平均每年賺 5%、勞保照領。剛退休就連跌三年的話，會降到五成多，跌的隔年少花 1 成可以拉回六成多；勞保變少、活得更久，也會變低。</li>
       <li>建議每年重新填一次，數字有變就更新。這不是投資建議。</li>
     </ul>
     <div class="foot noprint">
@@ -321,14 +420,13 @@ tr.neg td{color:var(--warn)}
       <input class="name" aria-label="項目名稱" placeholder="(項目名稱)">
       <button class="del" type="button" aria-label="刪除這項">×</button>
     </div>
-    <div class="money"><input data-money class="amt" inputmode="numeric" aria-label="金額" placeholder="(實際入帳，例：30,000)"><div class="seg unit"><button type="button" data-v="m">每月</button><button type="button" data-v="y">每年</button></div></div>
-    <div class="wan amtw"></div>
+    <div class="money"><input data-money class="amt" inputmode="numeric" aria-label="金額" placeholder="(例：30,000)"><div class="seg unit"><button type="button" data-v="m">每月</button><button type="button" data-v="y">每年</button></div></div>
     <div class="meta">
       <label class="f whow"><span>誰的收入</span><select class="who"><option value="dad"></option><option value="mom"></option></select></label>
-      <label class="f fromw"><span>從幾歲開始領（不填＝現在）</span><input class="from" type="number" inputmode="numeric" placeholder="(不填＝現在)"></label>
-      <label class="f tow"><span>領到幾歲（不填＝一直領）</span><input class="to" type="number" inputmode="numeric" placeholder="(不填＝一直領)"></label>
-      <div class="f worknote" style="font-size:.88rem;color:var(--mute);align-self:center">領到退休那年為止</div>
+      <label class="f fromw"><span>從幾歲</span><input class="from" type="number" inputmode="numeric" placeholder="(現在)"></label>
+      <label class="f tow"><span>到幾歲</span><input class="to" type="number" inputmode="numeric" placeholder="(終身)"></label>
     </div>
+    <div class="rfoot"><span class="worknote">領到退休那年為止</span><span class="wan amtw"></span></div>
   </div>
 </template>
 
@@ -339,12 +437,12 @@ tr.neg td{color:var(--warn)}
       <button class="del" type="button" aria-label="刪除這項">×</button>
     </div>
     <div class="money"><input data-money class="amt" inputmode="numeric" aria-label="金額" placeholder="(例：20,000)"><div class="seg unit"><button type="button" data-v="m">每月</button><button type="button" data-v="y">每年</button></div></div>
-    <div class="wan amtw"></div>
     <div class="meta">
-      <label class="f whow"><span>以誰的年紀計算</span><select class="who"><option value="dad"></option><option value="mom"></option></select></label>
-      <label class="f"><span>從幾歲開始（不填＝現在）</span><input class="from" type="number" inputmode="numeric" placeholder="(不填＝現在)"></label>
-      <label class="f"><span>付到幾歲</span><input class="to" type="number" inputmode="numeric" placeholder="(例：70)"></label>
+      <label class="f whow"><span>依誰的年紀</span><select class="who"><option value="dad"></option><option value="mom"></option></select></label>
+      <label class="f"><span>從幾歲</span><input class="from" type="number" inputmode="numeric" placeholder="(現在)"></label>
+      <label class="f"><span>到幾歲</span><input class="to" type="number" inputmode="numeric" placeholder="(例：70)"></label>
     </div>
+    <div class="rfoot"><span class="wan amtw"></span></div>
   </div>
 </template>
 
@@ -355,33 +453,29 @@ tr.neg td{color:var(--warn)}
       <button class="del" type="button" aria-label="刪除這項">×</button>
     </div>
     <div class="money"><input data-money class="amt" inputmode="numeric" aria-label="金額" placeholder="(例：10,000)"><div class="seg unit"><button type="button" data-v="m">每月</button><button type="button" data-v="y">每年</button></div></div>
-    <div class="wan amtw"></div>
     <div class="meta">
       <label class="f"><span>存到哪裡</span><select class="target"><option value="stock">股票</option><option value="td">定存</option></select></label>
       <label class="f whow"><span>誰在存</span><select class="who"><option value="dad"></option><option value="mom"></option></select></label>
-      <div class="f" style="font-size:.88rem;color:var(--mute);align-self:center">存到退休那年為止</div>
     </div>
+    <div class="rfoot"><span>存到退休那年為止</span><span class="wan amtw"></span></div>
   </div>
 </template>
 
 <template id="tplLp">
   <div class="lpbox">
-    <h3 class="lpname"></h3>
-    <div class="seg has"><button type="button" data-v="yes">有勞保</button><button type="button" data-v="no">沒有勞保</button></div>
+    <div class="lphd"><h3 class="lpname"></h3><div class="seg src"><button type="button" data-v="est">幫我估算</button><button type="button" data-v="known">已知金額</button><button type="button" data-v="no">沒有勞保</button></div></div>
     <div class="lpbody">
-      <div class="seg how" style="margin-top:10px"><button type="button" data-v="est">幫我估算</button><button type="button" data-v="known">我已查到金額</button></div>
       <div class="grid3 estw">
-        <label class="f"><span>月薪大約多少</span><select class="sal">
+        <label class="f"><span>月投保薪資</span><select class="sal">
           <option value="">(請選擇)</option><option value="45800">43,901 以上（上限）</option><option value="43900">42,001～43,900</option><option value="42000">40,101～42,000</option><option value="40100">38,201～40,100</option><option value="38200">36,301～38,200</option><option value="36300">34,801～36,300</option><option value="34800">33,301～34,800</option><option value="33300">31,801～33,300</option><option value="31800">30,301～31,800</option><option value="30300">29,501～30,300</option><option value="29500">29,500 以下</option>
         </select></label>
-        <label class="f"><span>勞保年資大約幾年</span><select class="yrs">
+        <label class="f"><span>退休時累計年資</span><select class="yrs">
           <option value="">(請選擇)</option><option value="0">未滿 15 年</option><option value="15">15 年</option><option value="20">20 年</option><option value="25">25 年</option><option value="30">30 年</option><option value="35">35 年</option><option value="40">40 年</option>
         </select></label>
         <label class="f"><span>幾歲開始領</span><select class="age"></select></label>
       </div>
-      <p class="hint estw" style="margin:6px 0 0">月薪以退休前最高 5 年的平均來選；年資選到退休時的總年資。</p>
       <div class="grid3 knownw">
-        <label class="f"><span>每月可領（勞保局查到的金額）</span><div class="money"><input data-money class="amt" inputmode="numeric" placeholder="(例：18,000)"><span>元</span></div></label>
+        <label class="f"><span>每月可領</span><div class="money"><input data-money class="amt" inputmode="numeric" placeholder="(例：18,000)"><span>元</span></div></label>
         <label class="f"><span>幾歲開始領</span><select class="age2"></select></label>
       </div>
       <div class="lpres" hidden></div>
@@ -409,8 +503,10 @@ const EMPTY = {
   rCash:'', rTd:'', rStock:'', inf:'', real:true, spendMode:'zero'
 };
 const DEF = {rCash:0.5, rTd:1.7, rStock:5, inf:2};
+// 結論用的保守假設：股票報酬減、物價加（百分點）。數字來自隨機模擬，沒有重新模擬不要改
+const CUT = {rStock:2, inf:0.3};
 const PH = {endAge:'(預設 95)', dadAge:'(例：58)', dadRet:'(例：65)', momAge:'(例：55)', momRet:'(例：60)', cash:'(例：1,500,000)', td:'(例：3,000,000)', stock:'(例：1,000,000)',
-  expPre:'(例：50,000)', expPost:'(不填＝跟退休前一樣)', reserve:'(例：1,000,000)', legacy:'(例：0)', rCash:'(預設 0.5)', rTd:'(預設 1.7)', rStock:'(預設 5)', inf:'(預設 2)'};
+  expPre:'(例：50,000)', expPost:'(不填＝一樣)', reserve:'(例：1,000,000)', legacy:'(例：0)', rCash:'(預設 0.5)', rTd:'(預設 1.7)', rStock:'(預設 5)', inf:'(預設 2)'};
 
 const n0 = (v)=> (v===''||v==null||isNaN(v))?0:Number(v);
 let S;
@@ -457,17 +553,18 @@ function fillInputs(){
 }
 function applyMode(){
   const one=single();
-  $('p2box').style.display = one ? 'none' : '';
+  $('p2box').style.display = $('n2lab').style.display = one ? 'none' : '';
+  $('p1h').textContent = one ? '' : nm('dad'); $('p2h').textContent = nm('mom');
   const ea=endAgeOf(S);
-  $('hint1').textContent = one ? `會一路算到滿 ${ea} 歲。已經退休的話，退休年齡填現在的年紀。` : `兩個人的存款、收入、支出合併計算，會一路算到年紀比較小的那位滿 ${ea} 歲。已經退休的話，退休年齡填現在的年紀。`;
-  $('hint2').textContent = (one ? '' : '兩個人加起來的總額。') + '可以打開銀行和證券 App 一項一項加總。';
-  $('hint4').textContent = (one ? '每個月的生活費' : '兩個人一起的生活費') + '，包含吃住、交通、水電、紅包等日常開銷。這些都會從活存扣。';
+  $('hint1').textContent = one ? `會一路算到滿 ${ea} 歲。已經退休的話，退休年齡填現在的年紀。` : `兩個人的錢合併計算，算到年紀小的那位滿 ${ea} 歲。已經退休的，退休年齡填現在的年紀。`;
+  $('hint2').textContent = (one ? '' : '兩個人加起來的總額。') + '存款把每家銀行加起來；股票填現在賣掉大約多少。';
+  $('hint4').textContent = (one ? '每個月的生活費' : '兩個人一起的生活費') + '，包含吃住、交通、水電、紅包。退休後的也用今天的物價想。房貸這種只付一段時間的，另外填在「想算更準」。';
   renderIncomes(); renderLp(); renderExps(); renderSaves(); renderLtc();
 }
-function updWan(id){ const el=document.querySelector(`[data-wan="${id}"]`); if(el) el.textContent = S[id]===''?'':'＝ '+wan(S[id]); }
+function updWan(id){ const el=document.querySelector(`[data-wan="${id}"]`); if(el) el.textContent = S[id]===''?'':'約 '+wan(S[id]); }
 
 simpleIds.forEach(id=>$(id).addEventListener('input',()=>{ S[id]=toNum($(id).value); if(id==='endAge') applyMode(); touched(); }));
-['name1','name2'].forEach(id=>$(id).addEventListener('input',()=>{ S[id]=$(id).value; renderIncomes(); touched(); }));
+['name1','name2'].forEach(id=>$(id).addEventListener('input',()=>{ S[id]=$(id).value; applyMode(); touched(); }));
 moneyIds.forEach(id=>{
   const el=$(id);
   el.addEventListener('input',()=>{ S[id]=toNum(el.value); updWan(id); touched(); });
@@ -483,8 +580,15 @@ document.querySelectorAll('[data-seg]').forEach(seg=>{
 $('realToggle').addEventListener('change',()=>{ S.real=$('realToggle').checked; touched(); });
 document.querySelectorAll('#spendTabs button').forEach(b=>b.addEventListener('click',()=>{
   S.spendMode=b.dataset.v; document.querySelectorAll('#spendTabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); touched(); }));
-$('gearBtn').addEventListener('click',()=>{ const p=$('advPanel'); const open=p.hidden; p.hidden=!open; $('gearBtn').setAttribute('aria-expanded',String(open)); if(open) $('endAge').focus(); });
-$('clearAll').addEventListener('click',()=>{ S=JSON.parse(JSON.stringify(EMPTY)); fillInputs(); touched(); });
+// 按兩次確認（不用 confirm 視窗，有些瀏覽器會擋）
+function twoTap(btn,label,ask,fn){
+  let armed=false, tm;
+  btn.addEventListener('click',()=>{
+    if(!armed){ armed=true; btn.textContent=ask; tm=setTimeout(()=>{armed=false; btn.textContent=label;},4000); return; }
+    clearTimeout(tm); armed=false; btn.textContent=label; fn();
+  });
+}
+twoTap($('clearAll'),'全部清空重填','再按一次確認清空',()=>{ S=JSON.parse(JSON.stringify(EMPTY)); fillInputs(); touched(); });
 
 /* ---------- 收入列 ---------- */
 function renderIncomes(){
@@ -494,7 +598,7 @@ function renderIncomes(){
     const q=(c)=>node.querySelector(c);
     q('.name').value=inc.name||'';
     q('.amt').value=inc.amt===''||inc.amt==null?'':fmt(inc.amt);
-    q('.amtw').textContent=inc.amt===''||inc.amt==null?'':'＝ '+wan(inc.amt);
+    q('.amtw').textContent=inc.amt===''||inc.amt==null?'':'約 '+wan(inc.amt);
     const opts=q('.who').options; opts[0].textContent=nm('dad'); opts[1].textContent=nm('mom');
     q('.who').value=inc.who||'dad';
     if(single()){ q('.whow').style.display='none'; if(inc.who==='mom') node.style.display='none'; }
@@ -502,12 +606,13 @@ function renderIncomes(){
     q('.fromw').style.display=isWork?'none':'';
     q('.tow').style.display=isWork?'none':'';
     q('.worknote').style.display=isWork?'':'none';
+    if(isWork){ q('.name').after(q('.whow')); q('.meta').style.display='none'; }
     q('.from').value=inc.from===''||inc.from==null?'':inc.from;
     q('.to').value=inc.to===''||inc.to==null?'':inc.to;
     q('.unit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(inc.unit||'m'))));
     q('.name').addEventListener('input',e=>{inc.name=e.target.value; touched(false);});
     const a=q('.amt');
-    a.addEventListener('input',()=>{inc.amt=toNum(a.value); q('.amtw').textContent=inc.amt===''?'':'＝ '+wan(inc.amt); touched();});
+    a.addEventListener('input',()=>{inc.amt=toNum(a.value); q('.amtw').textContent=inc.amt===''?'':'約 '+wan(inc.amt); touched();});
     a.addEventListener('blur',()=>{a.value=inc.amt===''?'':fmt(inc.amt);});
     a.addEventListener('focus',()=>{a.value=inc.amt===''?'':String(inc.amt); a.select();});
     q('.who').addEventListener('change',e=>{inc.who=e.target.value; touched();});
@@ -556,7 +661,7 @@ function renderLp(){
     q('.lpname').textContent = single()? '我的勞保' : nm(k);
     const setSeg=(seg,v)=>seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
     const upd=()=>{
-      setSeg(q('.has'), lp.has||'yes'); setSeg(q('.how'), lp.how||'est');
+      setSeg(q('.src'), lp.has==='no'?'no':(lp.how||'est'));
       q('.lpbody').hidden = lp.has==='no';
       node.querySelectorAll('.estw').forEach(e=>e.style.display = lp.how==='known'?'none':'');
       q('.knownw').style.display = lp.how==='known'?'':'none';
@@ -578,8 +683,7 @@ function renderLp(){
     lpAgeOpts(q('.age'), lp.age); lpAgeOpts(q('.age2'), lp.age);
     q('.sal').value = lp.sal==null?'':String(lp.sal); q('.yrs').value = lp.yrs==null?'':String(lp.yrs);
     const a=q('.amt'); a.value = lp.amt===''||lp.amt==null?'':fmt(lp.amt);
-    q('.has').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; lp.has=b.dataset.v; upd(); touched();});
-    q('.how').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; lp.how=b.dataset.v; upd(); touched();});
+    q('.src').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; lp.has=v==='no'?'no':'yes'; if(v!=='no') lp.how=v; upd(); touched();});
     q('.sal').addEventListener('change',e=>{lp.sal=e.target.value===''?'':Number(e.target.value); upd(); touched();});
     q('.yrs').addEventListener('change',e=>{lp.yrs=e.target.value===''?'':Number(e.target.value); upd(); touched();});
     const setAge=(v)=>{lp.age=Number(v); q('.age').value=v; q('.age2').value=v; upd(); touched();};
@@ -600,7 +704,7 @@ function renderExps(){
     const q=(c)=>node.querySelector(c);
     q('.name').value=x.name||'';
     q('.amt').value=x.amt===''||x.amt==null?'':fmt(x.amt);
-    q('.amtw').textContent=x.amt===''||x.amt==null?'':'＝ '+wan(x.amt);
+    q('.amtw').textContent=x.amt===''||x.amt==null?'':'約 '+wan(x.amt);
     const opts=q('.who').options; opts[0].textContent=nm('dad'); opts[1].textContent=nm('mom');
     q('.who').value=x.who||'dad';
     if(single()) q('.whow').style.display='none';
@@ -609,7 +713,7 @@ function renderExps(){
     q('.unit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(x.unit||'m'))));
     q('.name').addEventListener('input',e=>{x.name=e.target.value; touched(false);});
     const a=q('.amt');
-    a.addEventListener('input',()=>{x.amt=toNum(a.value); q('.amtw').textContent=x.amt===''?'':'＝ '+wan(x.amt); touched();});
+    a.addEventListener('input',()=>{x.amt=toNum(a.value); q('.amtw').textContent=x.amt===''?'':'約 '+wan(x.amt); touched();});
     a.addEventListener('blur',()=>{a.value=x.amt===''?'':fmt(x.amt);});
     a.addEventListener('focus',()=>{a.value=x.amt===''?'':String(x.amt); a.select();});
     q('.who').addEventListener('change',e=>{x.who=e.target.value; touched();});
@@ -634,14 +738,14 @@ function renderSaves(){
     const q=(c)=>node.querySelector(c);
     q('.name').value=x.name||'';
     q('.amt').value=x.amt===''||x.amt==null?'':fmt(x.amt);
-    q('.amtw').textContent=x.amt===''||x.amt==null?'':'＝ '+wan(x.amt);
+    q('.amtw').textContent=x.amt===''||x.amt==null?'':'約 '+wan(x.amt);
     const opts=q('.who').options; opts[0].textContent=nm('dad'); opts[1].textContent=nm('mom');
     q('.who').value=x.who||'dad'; q('.target').value=x.target||'stock';
     if(single()) q('.whow').style.display='none';
     q('.unit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(x.unit||'m'))));
     q('.name').addEventListener('input',e=>{x.name=e.target.value; touched(false);});
     const a=q('.amt');
-    a.addEventListener('input',()=>{x.amt=toNum(a.value); q('.amtw').textContent=x.amt===''?'':'＝ '+wan(x.amt); touched();});
+    a.addEventListener('input',()=>{x.amt=toNum(a.value); q('.amtw').textContent=x.amt===''?'':'約 '+wan(x.amt); touched();});
     a.addEventListener('blur',()=>{a.value=x.amt===''?'':fmt(x.amt);});
     a.addEventListener('focus',()=>{a.value=x.amt===''?'':String(x.amt); a.select();});
     q('.who').addEventListener('change',e=>{x.who=e.target.value; touched();});
@@ -700,7 +804,7 @@ function inputsFrom(st){
     dadAge:n0(st.dadAge), dadRet:n0(st.dadRet), momAge:one?n0(st.dadAge):n0(st.momAge), momRet:one?n0(st.dadRet):n0(st.momRet),
     cash:n0(st.cash), td:n0(st.td), stock:n0(st.stock),
     incomes:(st.incomes||[]).filter(x=>!(one && x.who==='mom')).map(x=>({kind:x.kind==='work'?'work':'other', who:x.who, annual:yr(x.amt,x.unit), from:x.from===''||x.from==null?null:Number(x.from), to:x.to===''||x.to==null?null:Number(x.to)}))
-      .concat((one?['dad']:['dad','mom']).map(k=>{ const r=lpCalc(st.lp&&st.lp[k]); return {kind:'lp', who:k, annual:r.monthly*12, from:r.age||LP_BASE, to:null}; }).filter(x=>x.annual>0)),
+      .concat((one?['dad']:['dad','mom']).map(k=>{ const lp=st.lp&&st.lp[k], r=lpCalc(lp); return {kind:'lp', who:k, annual:r.monthly*12, from:r.age||LP_BASE, to:null, est:r.yrs?lp:null}; }).filter(x=>x.annual>0)),
     saves:(st.saves||[]).map(x=>({who:one?'dad':(x.who==='mom'?'mom':'dad'), annual:yr(x.amt,x.unit), target:x.target==='td'?'td':'stock'})).filter(x=>x.annual>0),
     exps:(st.exps||[]).map(x=>({who:one?'dad':(x.who==='mom'?'mom':'dad'), annual:yr(x.amt,x.unit), from:x.from===''||x.from==null?null:Number(x.from), to:x.to===''||x.to==null?null:Number(x.to)})).filter(x=>x.annual>0),
     expPre:(st.expPre===''||st.expPre==null)? yr(st.expPost,st.expPostUnit) : yr(st.expPre,st.expPreUnit),
@@ -718,6 +822,11 @@ function simulate(P, spendReal, retireShift){
   const younger = Math.min(P.dadAge, P.momAge);
   const N = Math.max(0, P.endAge - younger);
   const fullRetY = Math.max(dadRet - P.dadAge, momRet - P.momAge); // 兩人都退休的那一年
+  // 提早（延後）退休幾年，估算的勞保年資就少（多）幾年；直接填查到金額的無法換算，照原金額
+  const lpAnnual = (inc)=>{ if(!inc.est) return inc.annual;
+    const d = inc.who==='mom' ? momRet-Math.max(P.momAge,P.momRet) : dadRet-Math.max(P.dadAge,P.dadRet);
+    return d ? lpCalc(Object.assign({},inc.est,{yrs:Number(inc.est.yrs)+d})).monthly*12 : inc.annual; };
+  const incomes = P.incomes.map(x=>x.kind==='lp' ? Object.assign({},x,{annual:lpAnnual(x)}) : x);
   let cash=P.cash, td=P.td, stock=P.stock;
   const rows=[]; let depleted=null, belowReserve=null;
   rows.push({y:0, dad:P.dadAge, mom:P.momAge, cash, td, stock, total:cash+td+stock, defl:1, income:0, expense:0});
@@ -725,7 +834,7 @@ function simulate(P, spendReal, retireShift){
     const g = Math.pow(1+P.inf, y-1); // 這一年的物價倍數（以年初計）
     const dA=P.dadAge+y-1, mA=P.momAge+y-1; // 這一年的年紀
     let income=0;
-    P.incomes.forEach(inc=>{
+    incomes.forEach(inc=>{
       const age = inc.who==='mom'? mA : dA;
       const ret = inc.who==='mom'? momRet : dadRet;
       let on;
@@ -792,6 +901,7 @@ function enough(P, shift){
   return last.total >= (P.reserve + P.legacy)*last.defl - 1;
 }
 
+const careful = (P)=> Object.assign({}, P, {rStock:P.rStock-CUT.rStock/100, inf:P.inf+CUT.inf/100});
 function enoughWith(P, pre, post){ return enough(Object.assign({}, P, {expPre:pre, expPost:post}), 0); }
 // 建議：支出要降到多少才夠
 function suggestCut(P){
@@ -809,6 +919,44 @@ function suggestCut(P){
 const lab = (dad,mom)=> single()? `${dad}` : `${dad}／${mom}`;
 const ageWho = (row)=> single()? `${row.dad} 歲` : `${nm('dad')} ${row.dad}／${nm('mom')} ${row.mom} 歲`;
 const ageHead = ()=> single()? `年紀（${nm('dad')}）` : `年紀（${nm('dad')}／${nm('mom')}）`;
+
+/* ---------- 存摺內頁 ---------- */
+// 一列是一年：左邊那年的年紀，右邊是年底剩多少。預設只列重點年，錢用完那年就停
+let bookEvery=false, bookTm=null, bookLast=null;
+function bookRows(base, P, real){
+  const end = base.depleted==null ? base.N : base.depleted, out=[];
+  const who = P.single ? ['dad'] : ['dad','mom'];
+  for(let y=1;y<=end;y++){
+    const r=base.rows[y], ages={dad:r.dad-1, mom:r.mom-1}, ev=[];
+    who.forEach(k=>{ const pre=P.single?'':nm(k)+' ', ret=k==='mom'?base.momRet:base.dadRet, now=k==='mom'?P.momAge:P.dadAge;
+      if(ages[k]===ret && ret>now) ev.push(pre+'退休');
+      if(P.incomes.some(x=>x.kind==='lp'&&x.who===k&&Math.max(x.from,now)===ages[k])) ev.push(pre+'開始領勞保'); });
+    const dead=y===base.depleted;
+    if(!dead && y===base.belowReserve) ev.push('動用預備金');
+    if(!(bookEvery || y===1 || y===end || ages.dad%5===0 || ev.length)) continue;
+    const g=real?Math.pow(1+P.inf,y-1):1;
+    out.push({age:P.single?`${ages.dad} 歲`:`${ages.dad}／${ages.mom} 歲`, ev, dead, bal:Math.max(0,r.total)/(real?r.defl:1), inn:r.income/g, exp:r.expense/g});
+  }
+  return out;
+}
+function bookLi(o){
+  const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+  const li=el('li',o.dead?'x':''), a=el('span','a',o.age+(o.dead?'　存款用完':'')), c=el('span','c');
+  o.ev.forEach(t=>a.appendChild(el('span','st',t)));
+  c.append(el('span','',`收入 ${wan(o.inn)}`), el('span','',`花掉 ${wan(o.exp)}`));
+  if(o.dead) c.append(el('span','','之後只剩每年的收入可以用'));
+  li.append(a, el('span','bal',wan(o.bal)), c); return li;
+}
+function renderBook(base, P, real, anim){
+  clearInterval(bookTm); bookTm=null; bookLast=[base,P,real];
+  const L=$('book'), rows=bookRows(base,P,real); L.replaceChildren(); $('bookGo').textContent='刷簿子';
+  if(!anim){ rows.forEach(o=>L.appendChild(bookLi(o))); return; }
+  let i=0; $('bookGo').textContent='直接看完';
+  bookTm=setInterval(()=>{ if(i>=rows.length){ clearInterval(bookTm); bookTm=null; $('bookGo').textContent='刷簿子'; return; }
+    const li=bookLi(rows[i++]); li.classList.add('new'); L.appendChild(li); },240);
+}
+$('bookGo').addEventListener('click',()=>{ if(bookLast) renderBook(...bookLast, bookTm===null); });
+$('bookAll').addEventListener('click',()=>{ bookEvery=!bookEvery; $('bookAll').setAttribute('aria-pressed',String(bookEvery)); $('bookAll').textContent=bookEvery?'只列重點':'每年都列'; if(bookLast) renderBook(...bookLast,false); });
 
 /* ---------- 畫面 ---------- */
 function valid(P){
@@ -830,19 +978,21 @@ function touched(recompute){
 }
 
 function render(){
-  const P=inputsFrom(S);
+  const avg=inputsFrom(S), P=careful(avg); // avg：照填的平均；P：保守假設，結論和表格都用這個
   document.querySelectorAll('.ea').forEach(e=>e.textContent=P.endAge);
   const msgs=valid(P);
   const V=$('verdict'), K=$('kpis');
   if(msgs.length){
     V.className='verdict bad'; V.replaceChildren(); msgs.forEach(m=>{const d=document.createElement('div'); d.textContent=m; V.appendChild(d);});
-    K.replaceChildren(); $('alerts').replaceChildren(); $('chart').replaceChildren(); $('tblAssets').replaceChildren(); $('tblSpend').replaceChildren(); $('notes').replaceChildren(); $('spendHint').textContent='';
+    K.replaceChildren(); clearInterval(bookTm); $('book').replaceChildren(); $('alerts').replaceChildren(); $('chart').replaceChildren(); $('tblAssets').replaceChildren(); $('tblSpend').replaceChildren(); $('notes').replaceChildren(); $('spendHint').textContent=$('bookHint').textContent='';
     return;
   }
   const base=simulate(P,null);
   const real=S.real!==false;
   const last=base.rows[base.rows.length-1];
-  const ok=enough(P,0);
+  const ok=enough(P,0), okAvg=enough(avg,0);
+  const pc=(x)=>Math.round(x*1000)/10+'%', assume=`股票每年 ${pc(P.rStock)}、物價每年 ${pc(P.inf)}`;
+  $('bookHint').textContent=`你填的平均是股票 ${pc(avg.rStock)}、物價 ${pc(avg.inf)}。為了運氣不好也撐得住，這裡故意算差一點：${assume}。這不是在預測股票只會賺這麼少。`;
   const sZero=maxSpend(P,0), sKeep=maxSpend(P,P.legacy);
   const sPick = S.spendMode==='keep'? sKeep : sZero;
 
@@ -857,8 +1007,12 @@ function render(){
   const p=document.createElement('div');
   if(ok){
     V.className='verdict good';
-    big.textContent=`照目前的計畫，錢夠用到 ${P.endAge} 歲 👍`;
-    p.textContent=`到 ${P.endAge} 歲時預計還有 ${wan(real?last.total/last.defl:last.total)}${real?'（今天的錢）':''}，而且一直都保有醫療／長照預備金。`;
+    big.textContent=`照目前的假設，錢可以用到 ${P.endAge} 歲`;
+    p.textContent=`到 ${P.endAge} 歲時預計還有 ${wan(real?last.total/last.defl:last.total)}${real?'（今天的錢）':''}${P.reserve>0?'，':'。'}${P.reserve>0?'而且一直都保有醫療／長照預備金。':''}這是用比平均差的股市算的（${assume}），不是保證，建議每年重算一次。`;
+  } else if(okAvg){
+    V.className='verdict mid';
+    big.textContent='勉強夠用，股市不好就可能不夠';
+    p.textContent=`股市照平均走，錢可以用到 ${P.endAge} 歲；但退休後遇到股市不好或物價漲得快，可能會提早用完${P.reserve>0?'，或動到醫療／長照預備金':''}。`;
   } else {
     V.className='verdict bad';
     big.textContent=`照目前的計畫，錢可能不夠用到 ${P.endAge} 歲`;
@@ -872,11 +1026,13 @@ function render(){
   else if(earliest!=null){
     const e=document.createElement('div'); e.style.marginTop='8px';
     const dR=Math.max(P.dadAge,P.dadRet+earliest), mR=Math.max(P.momAge,P.momRet+earliest);
+    const hasEst=P.incomes.some(x=>x.est), hasKnown=P.incomes.some(x=>x.kind==='lp'&&!x.est);
+    const early=(P.incomes.some(x=>x.kind==='lp')?'勞保還是要等到你選的年紀才開始領。':'')+(hasEst?'提早退休會少掉的勞保年資，已經扣掉了。':'')+(hasKnown?'直接填金額的勞保沒辦法扣，提早退休實際會領比較少。':'')+'剛退休就遇到股市大跌的話，還是可能不夠，所以別抓太緊。';
     const who2 = P.single ? `${dR} 歲` : `${nm('dad')} ${dR} 歲、${nm('mom')} ${mR} 歲`;
-    if(earliest<0 && dR===P.dadAge && mR===P.momAge) e.textContent = P.single ? `其實現在就退休，錢也夠用到 ${P.endAge} 歲。` : `其實兩位現在就退休，錢也夠用到 ${P.endAge} 歲。`;
-    else if(earliest<0) e.textContent=`如果提早退休，最早大約 ${who2}就可以退休，錢還是夠用到 ${P.endAge} 歲。`;
+    if(earliest<0 && dR===P.dadAge && mR===P.momAge) e.textContent = P.single ? `同樣的假設下，現在就退休也可以用到 ${P.endAge} 歲。${early}` : `同樣的假設下，兩位現在就退休也可以用到 ${P.endAge} 歲。${early}`;
+    else if(earliest<0) e.textContent=`最早大約 ${who2}可以退休。${early}`;
     else if(earliest===0) e.textContent='目前填的退休年齡剛好可行，再提早就不夠了。';
-    else e.textContent=`如果${P.single?'':'兩位都'}延後 ${earliest} 年退休（${who2}），錢就夠用到 ${P.endAge} 歲。`;
+    else e.textContent=`如果${P.single?'':'兩位都'}延後 ${earliest} 年退休（${who2}），${okAvg?'會穩很多':`錢就夠用到 ${P.endAge} 歲`}。`;
     V.appendChild(e);
   } else if(!ok && maxEarly>0){
     const e=document.createElement('div'); e.style.marginTop='8px'; e.textContent='即使延後 15 年退休也不夠，建議檢查支出是否填太高。'; V.appendChild(e);
@@ -885,7 +1041,7 @@ function render(){
     const show=(annual,unit)=> unit==='y' ? `每年 ${fmt(Math.round(annual/1000)*1000)} 元` : `每月 ${fmt(Math.round(annual/12/100)*100)} 元`;
     const sg=suggestCut(P);
     const box=document.createElement('div'); box.className='suggest';
-    const t=document.createElement('div'); t.className='t'; t.textContent='💡 建議怎麼調整支出';
+    const t=document.createElement('div'); t.className='t'; t.textContent='建議怎麼調整支出';
     const d=document.createElement('div');
     if(sg.type==='post'){
       const uP=S.expPostUnit;
@@ -910,23 +1066,25 @@ function render(){
   const postExp = P.expPost;
   const kp=(cls,l,v,s)=>{const d=document.createElement('div'); d.className='kpi '+(cls||''); const a=document.createElement('div'); a.className='l'; a.textContent=l; const b=document.createElement('div'); b.className='v'; b.textContent=v; const c=document.createElement('div'); c.className='s'; c.textContent=s; d.append(a,b,c); K.appendChild(d);};
   kp('', '現在的存款與投資', wan(P.cash+P.td+P.stock), `活存 ${wan(P.cash)}・定存 ${wan(P.td)}・股票 ${wan(P.stock)}`);
-  kp('a', '退休後每月最多可以花', fmt(sZero/12)+' 元', (P.reserve>0 ? `花到 ${P.endAge} 歲只剩預備金 ${wan(P.reserve)}（今天的錢），每年 ${wan(sZero)}` : `花到 ${P.endAge} 歲剛好用完（今天的錢），每年 ${wan(sZero)}`));
+  const aZero=maxSpend(avg,0), aBase=simulate(avg,null);
+  const hun=(x)=>fmt(Math.floor((x/12+1)/100)*100); // 每月，取到百元
+  kp('', '股市照平均走，每月最多', hun(aZero)+' 元', '風險比較高：模擬大約只有一半的情況撐得到最後，不要當成固定開銷。');
   const retYrs = Math.max(0, base.N - base.fullRetY);
-  const rr = base.rows[Math.min(base.fullRetY, base.N)];
+  const rr = aBase.rows[Math.min(base.fullRetY, base.N)];
   const stockSh = rr && rr.total>0 ? Math.max(0, rr.stock)/rr.total : 0;
   const yi = retYrs < 30 ? 0 : retYrs < 40 ? 1 : 2;
   const baseK = [0.6,0.55,0.5][yi];
   const cutK = stockSh < 0.5 ? 0.05 : stockSh < 0.7 ? 0.15 : 0.2;
   const safeK = stockSh < 0.1 ? 0.8 : stockSh < 0.2 ? [0.7,0.65,0.6][yi] : Math.max(0.1, baseK - cutK);
-  const zhe = (k)=> (Math.round(k*100)/10) + ' 折';
-  const shTxt = Math.round(stockSh*100) + '%';
-  const whenTxt = base.fullRetY>0 ? '退休時' : '目前';
-  const why = stockSh < 0.2
-    ? `${whenTxt}股票約占 ${shTxt}，資產波動小，打 ${zhe(safeK)}。`
-    : `退休後要撐 ${retYrs} 年打 ${zhe(baseK)}；${whenTxt}股票約占 ${shTxt}，再減 ${Math.round(cutK*100)/10} 折，所以是 ${zhe(safeK)}。`;
-  const safeM = Math.floor(sZero*safeK/12/100)*100;
-  kp('a safe', '比較安心的花法', `每月 ${(safeM/1e4).toFixed(1)}～${(Math.floor(sZero/12/100)*100/1e4).toFixed(1)} 萬`,
-    `${why}花在下限，遇到股市有好有壞，大多數人仍有 95% 的機會撐到 ${P.endAge} 歲；上限是假設股市每年穩定上漲。建議每年重新算一次：股市好的年份可以往上限花，不好的年份往下限省。`);
+  // 退休那年已經在領的勞保年金（扣掉同時要付的特定期間支出），這部分不受股市影響，下限不必更低
+  const y0=base.fullRetY, ageAt=(w)=>(w==='mom'?P.momAge:P.dadAge)+y0;
+  const lpNow = P.incomes.filter(x=>x.kind==='lp' && ageAt(x.who)>=x.from).reduce((t,x)=>t+x.annual,0)
+    - P.exps.filter(x=>x.to==null||ageAt(x.who)<=x.to).reduce((t,x)=>t+x.annual,0);
+  const safeM = Math.min(sZero, Math.max(aZero*safeK, lpNow));
+  const own = P.expPost; // 使用者填的退休後支出
+  const ownTxt = own<=sZero+12 ? `你填的每月 ${fmt(own/12)} 元沒有超過。` : own<=aZero+12 ? `你填的每月 ${fmt(own/12)} 元超過了，股市不好的年份要省一點。` : `你填的每月 ${fmt(own/12)} 元超過太多，錢會提早用完。`;
+  kp('a safe', '建議退休後每月最多花', hun(sZero)+' 元',
+    `${ownTxt}這是生活費總額，勞保也算在裡面，花到 ${P.endAge} 歲${P.reserve>0?`還留著預備金 ${wan(P.reserve)}`:'剛好用完'}（今天的錢）。用隨機漲跌的股市模擬，多數人照這樣花，大約七八成的情況撐得到。${stockSh>0?'股市大跌的隔年先少花 1 成，會更撐得住。':''}想要股市很差也不怕，固定開銷抓在每月 ${hun(safeM)} 元以內。`);
   kp('a', `${P.endAge} 歲時保留一筆的話`, fmt(sKeep/12)+' 元', (P.legacy>0 ? `每月可花，保留 ${wan(P.legacy)}＋預備金` : '還沒填想多留下的錢，所以跟上面一樣'));
   const diff = sPick - postExp;
   kp('', '跟填的退休後支出比', (diff>=0?'每月多 ':'每月少 ')+fmt(Math.abs(diff)/12)+' 元', `填的支出每月 ${fmt(postExp/12)} 元`);
@@ -934,6 +1092,7 @@ function render(){
   drawChart(base, P, real);
   tableAssets(base, P, real);
   tableSpend(P, sPick, real);
+  renderBook(base, P, real, false);
 
   $('axisNote').textContent = P.single ? '' : `表格與圖表的年紀依序是 ${nm('dad')}／${nm('mom')}。`;
   $('spendHint').textContent = `從${P.single?'':'兩位都'}退休那年（${ageWho({dad:P.dadAge+base.fullRetY, mom:P.momAge+base.fullRetY})}）開始算，包含勞保年金等退休後收入。「今天的錢」每年都一樣；「當年的金額」會隨物價上漲變多，實際買到的東西差不多。`;
@@ -973,7 +1132,10 @@ function render(){
   { const sh=base.rows.filter(r=>r.y>0 && r.savePlan>0 && r.saveDone < r.savePlan*0.99);
     if(sh.length){ const a=sh[0], z=sh[sh.length-1]; const avg=sh.reduce((t,r)=>t+r.saveDone/r.defl*(1+P.inf),0)/sh.length, plan=sh.reduce((t,r)=>t+r.savePlan/r.defl*(1+P.inf),0)/sh.length;
       alert(`${ageWho({dad:a.dad-1,mom:a.mom-1})}到 ${ageWho({dad:z.dad-1,mom:z.mom-1})}這段期間，收入扣掉支出、再留 6 個月支出後不夠存，定期定額每年平均只存到 ${wan(avg)}，比設定的 ${wan(plan)} 少（今天的錢）。`, true); } }
-  if(!P.reserve) alert('沒有填醫療／長照預備金。年紀大了醫療和照護費用可能很高，建議至少保留一筆，可以用「幫我估算」算一下。', true);
+  { const est=P.incomes.filter(x=>x.est && (x.who==='mom'?P.momRet-P.momAge:P.dadRet-P.dadAge)>=10);
+    if(est.length) alert('離退休還有 10 年以上：勞保投保薪資的上限很多年才調一次，以後領到的勞保，買得到的東西可能比現在算的少。自己多存一點比較穩。'); }
+  if(P.incomes.some(x=>x.kind==='lp') && !(S.incomes||[]).some(x=>x.kind!=='work' && n0(x.amt)>0)) alert('還沒填勞退。勞退是公司每月幫你提撥的退休金，跟勞保是兩筆不同的錢；知道金額的話，加在「其他收入」。');
+  if(!P.reserve) alert('沒有填醫療／長照預備金。年紀大了醫療和照護費用可能很高，建議至少保留一筆，在「想算更準」裡可以幫你估算。', true);
   add('活存每年都會至少保留 6 個月的支出當緊急預備金，不夠時從定存、再從股票補回來；多出來的錢留在活存，可以用定期定額轉去投資。');
   add('稅金：收入請填實際入帳的金額。退休後通常稅很少，勞保年金免稅；但存款利息、股利多的話，可能要繳所得稅或二代健保補充保費。');
 }
@@ -1069,7 +1231,11 @@ function niceStep(raw){ const p=Math.pow(10,Math.floor(Math.log10(raw))); const 
 
 let rz; window.addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(render,150);});
 fillInputs(); render();
-try{ if(localStorage.getItem(KEY)) $('saved').textContent='已載入上次填的資料'; }catch(e){}
+{ // 以前填過「想算更準」裡的項目：保留，並在標題告訴使用者
+  const has=v=>v!==''&&v!=null, n=[S.name1,S.name2,S.endAge,S.reserve,S.legacy,S.rCash,S.rTd,S.rStock,S.inf].filter(has).length
+    + S.exps.filter(x=>has(x.amt)).length + S.saves.filter(x=>has(x.amt)).length;
+  if(n) $('moreUsed').textContent=`已沿用你填過的 ${n} 項設定`;
+}try{ if(localStorage.getItem(KEY)) $('saved').textContent='已載入上次填的資料'; }catch(e){}
 })();
 </script>
 </body>
