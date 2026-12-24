@@ -3,25 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>退休金試算</title>
+<meta name="color-scheme" content="only light">
+<title>退休存摺</title>
 <style>
 :root{
   --bg:#ddaebb; --card:#ffffff; --ink:#1f2452; --mute:#565b85; --line:#c9cdea;
   --accent:#2b3488; --on-accent:#fff; --accent-soft:#eef0ff; --warn:#a80f3c; --warn-soft:#ffe3ea; --ok:#2f7d4f;
   --c1:#7fa6ea; --c2:#e3a33a; --c3:#2b3488; --res:#c4205a;
   --input:#f6f7ff;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#2b1a26; --card:#1b1c33; --ink:#eceeff; --mute:#b4b8dc; --line:#3c3f6b;
-    --accent:#c9ceff; --on-accent:#171a3d; --accent-soft:#25274a; --warn:#ffb0c6; --warn-soft:#4a1a2c; --ok:#79cf96;
-    --c1:#7fa6ea; --c2:#e9b65a; --c3:#aab2ff; --res:#ff9dbd; --input:#25274a;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#2b1a26; --card:#1b1c33; --ink:#eceeff; --mute:#b4b8dc; --line:#3c3f6b;
-  --accent:#c9ceff; --on-accent:#171a3d; --accent-soft:#25274a; --warn:#ffb0c6; --warn-soft:#4a1a2c; --ok:#79cf96;
-  --c1:#7fa6ea; --c2:#e9b65a; --c3:#aab2ff; --res:#ff9dbd; --input:#25274a;
+  color-scheme:only light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -154,15 +144,15 @@ tr.neg td{color:var(--warn)}
 .bookhd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 10px;padding-top:18px;border-top:3px double var(--line)}
 .bookhd h3{margin:0;font-size:1.25rem}
 .bookhd div{display:flex;gap:8px;flex-wrap:wrap}
-#book{list-style:none;margin:0 -18px 8px;padding:0}
-#book li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:9px 18px;border-top:1px solid var(--line)}
-#book li:nth-child(odd){background:var(--accent-soft)}
-#book .a{font-weight:700}
-#book .bal{font-family:Dot,ui-monospace,Consolas,monospace;font-size:1.3rem;text-align:right;white-space:nowrap}
-#book .c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;color:var(--mute);font-size:.92rem}
-#book .st{display:inline-block;margin:2px 0 2px 10px;padding:0 12px;border:2px solid var(--res);border-radius:99px;color:var(--res);font-weight:900;font-size:.9rem;transform:rotate(-4deg)}
-#book li.x{background:var(--warn-soft);color:var(--warn)}#book li.x .c{color:inherit}
-#book li.new{animation:pr .2s steps(5)}
+.book{list-style:none;margin:0 -18px 8px;padding:0}
+.book li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:9px 18px;border-top:1px solid var(--line)}
+.book li:nth-child(odd){background:var(--accent-soft)}
+.book .a{font-weight:700}
+.book .bal{font-family:Dot,ui-monospace,Consolas,monospace;font-size:1.3rem;text-align:right;white-space:nowrap}
+.book .c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;color:var(--mute);font-size:.92rem}
+.book .st{display:inline-block;margin:2px 0 2px 10px;padding:0 12px;border:2px solid var(--res);border-radius:99px;color:var(--res);font-weight:900;font-size:.9rem;transform:rotate(-4deg)}
+.book li.x{background:var(--warn-soft);color:var(--warn)}.book li.x .c{color:inherit}
+.book li.new{animation:pr .2s steps(5)}
 @keyframes pr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 /* 精簡版面（兩頁共用） */
 .card:not(.more){padding:18px}
@@ -213,7 +203,36 @@ input:not([type=checkbox]),select{height:50px}
   .names{grid-template-columns:repeat(3,minmax(0,1fr))}.names label:last-child{grid-column:auto}
   .rates{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){#book li.new{animation:none}}
+@media (prefers-reduced-motion:reduce){.book li.new{animation:none}}
+/* 記一筆、跟上次比、備份（只有這頁用） */
+#form.upd .hint,#form.upd .modeseg,#form.upd #lpCard details{display:none}
+#form.upd #lpCard:not(.open) #lpWrap{display:none}
+#updHd h2,#impBox h2{margin:0 0 4px;font-size:1.25rem}#updHd p{margin:0}
+#lpSum:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.updbar:not([hidden]){display:flex;gap:8px;margin:0 0 16px}
+.updbar .btn{flex:1;background:var(--card)}.updbar .btn.solid{background:var(--accent)}
+#resSub{margin:-2px 0 10px}#resSub span{display:inline-block;margin-right:.8em}
+#cmp h3{margin:16px 0 2px;font-size:1.1rem}
+.dif{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dif b{text-align:right}
+.chg{list-style:none;margin:0 0 8px;padding:0;font-size:.92rem}
+.chg li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.chg span{color:var(--mute)}
+#rec{margin:14px 0 4px}#rec p{margin:0 0 8px;font-size:.95rem}
+#rec div,#impBox div{display:flex;flex-wrap:wrap;gap:8px}#rec .btn,#impBox .btn{flex:1 1 auto}
+.recbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 4px;font-size:.92rem;color:var(--mute)}
+.recbar .linkbtn{flex:none}
+#recs:empty{display:none}
+#recs .rm{grid-column:1/-1;justify-self:end;margin-top:4px}
+#recs li.old{display:block;background:transparent;padding:0 18px}
+#book.fut li{background:transparent}#book.fut li.x{background:var(--warn-soft)}
+#book.fut .a,#book.fut .bal{color:var(--mute);font-weight:400}#book.fut li.x .a,#book.fut li.x .bal{color:inherit}
+.alert details summary{min-height:44px;display:flex;align-items:center;color:var(--accent);font-weight:600;cursor:pointer;list-style:none}.alert details summary::-webkit-details-marker{display:none}
+.alert:has(details){padding-bottom:2px}.alert:has(details[open]){padding-bottom:10px}
+.kpi.safe .v+.s{font-size:1.05rem;font-weight:700;color:var(--ink)}
+#book li{align-items:center}
+.alert ul{margin:0;padding-left:1.2em}
+.fbtn{display:flex;gap:8px;flex-wrap:wrap}
 @media print{
   body{background:#fff;font-size:13px}
   .card{break-inside:avoid;border-color:#ccc}
@@ -225,16 +244,26 @@ input:not([type=checkbox]),select{height:50px}
 <body>
 <main>
   <nav class="pnav noprint" aria-label="切換頁面">
-    <a href="index.html" aria-current="page">退休金試算</a>
+    <a href="index.html" aria-current="page">退休存摺</a>
     <a href="rebalance.html">資產再平衡</a>
   </nav>
   <header class="cover">
     <h1>退休存摺</h1>
-    <p class="lead">先填幾題，看看錢夠不夠用到 <span class="ea">95</span> 歲，退休後每個月可以花多少。</p>
+    <p class="lead" id="lead">先填幾題，看看錢夠不夠用到 <span class="ea">95</span> 歲，退休後每個月可以花多少。</p>
   </header>
-  <div class="privacy"><div><b>資料不會上傳。</b>這個檔案沒有連網，所有計算都在這台手機或電腦上完成。填的數字只會存在這台裝置，方便下次打開。</div></div>
+  <div class="privacy"><div><b>資料不會上傳。</b><span id="priv">這個檔案沒有連網，所有計算都在這台手機或電腦上完成。填的數字只存在這台裝置，換手機、清掉瀏覽器資料就會不見；iPhone 的 Safari 一個禮拜沒打開，也可能自動清掉。<b>想明年接著看，記完請存備份檔。</b></span><span id="privS" hidden>紀錄只在這台裝置，記得備份。</span></div></div>
+  <p class="lpwarn noprint" id="appTip" hidden></p>
+  <button class="linkbtn noprint" type="button" id="impTop" hidden>以前存過備份檔？讀回來</button>
+  <input type="file" id="impFile" accept=".json,application/json" hidden aria-label="選備份檔">
+  <section class="card noprint" id="impBox" hidden></section>
 
-
+  <div id="form">
+  <section class="card" id="updHd" hidden>
+    <h2>更新數字</h2>
+    <p class="lead">有變的改一改，沒變的不用動。</p>
+    <p id="ageNote" hidden></p>
+    <button class="linkbtn" type="button" id="updAll">其他的也要改（單人或雙人、勞保、全部說明）</button>
+  </section>
 
   <!-- 1 -->
   <section class="card">
@@ -267,8 +296,9 @@ input:not([type=checkbox]),select{height:50px}
   </section>
 
   <!-- 3 -->
-  <section class="card">
+  <section class="card" id="lpCard">
     <div class="step"><span class="n">3</span><h2>勞保年金</h2></div>
+    <div id="lpSum" hidden><span></span><button class="btn" type="button">改</button></div>
     <p class="hint">勞保局每月發的年金，跟公司提撥的勞退是兩筆錢。<b>年資要算到退休那天</b>：現在 15 年，還要工作 20 年，就選 35 年。</p>
     <div id="lpWrap"></div>
     <details class="adv"><summary>不確定怎麼選？ ▾</summary>
@@ -355,7 +385,7 @@ input:not([type=checkbox]),select{height:50px}
         <label class="f"><span>股票年報酬 %</span><input id="rStock" type="number" step="0.5" inputmode="decimal"></label>
         <label class="f"><span>通膨 %</span><input id="inf" type="number" step="0.1" inputmode="decimal"></label>
       </div>
-      <p class="hint" style="margin:0">收入、支出、預備金都會跟著通膨每年調高。股票和通膨請填長期平均；算結論時會自動抓保守一點（股票減 2.5%、通膨加 0.3%），不用自己先打折。</p>
+      <p class="hint" style="margin:0">收入、支出、預備金都會跟著通膨每年調高。股票和通膨請填長期平均；算結論時會自動抓保守一點（股票減 2%、通膨加 0.3%），不用自己先打折。</p>
     </details>
     <h3>稱呼和試算歲數</h3>
     <div class="pair names">
@@ -366,18 +396,27 @@ input:not([type=checkbox]),select{height:50px}
     </div>
   </details>
 
+  <div class="updbar" id="updBar" hidden><button class="btn solid" type="button" id="updSee">看結果</button><button class="btn ghost" type="button" id="updBack">不改了，用回上次的</button></div>
+  </div>
+
   <!-- result -->
   <section class="card result" id="result">
-    <div class="step"><span class="n">✓</span><h2>試算結果</h2></div>
+    <div class="step"><span class="n">✓</span><h2 id="resH">試算結果</h2></div>
+    <p class="hint" id="resSub" hidden></p>
     <div id="verdict" class="verdict"></div>
+    <div id="resBody">
     <div class="kpis" id="kpis"></div>
-
-    <div class="bookhd"><h3>存摺內頁</h3><div class="noprint"><button class="btn" type="button" id="bookAll" aria-pressed="false">每年都列</button><button class="btn solid" type="button" id="bookGo">刷簿子</button></div></div>
-    <p class="hint" id="bookHint" style="margin-bottom:8px"></p>
-    <ol id="book"></ol>
+    <div id="cmp" hidden></div>
+    <div id="rec" class="noprint"></div>
     <div class="alerts" id="alerts"></div>
 
-    <h3 class="sec">資產變化</h3>
+    <div class="bookhd"><h3>存摺內頁</h3><div class="noprint"><button class="btn" type="button" id="bookAll" aria-pressed="false">看每年收支</button></div></div>
+    <p class="hint" id="bookHint" style="margin-bottom:8px"></p>
+    <ol class="book" id="recs"></ol>
+    <div class="recbar" id="recBar" hidden><span>以上是你記下的，以下是預估</span><button class="linkbtn noprint" type="button" id="recEdit" aria-pressed="false">整理紀錄</button></div>
+    <ol class="book" id="book"></ol>
+
+    <details class="adv" id="charts"><summary>看圖和每年可以花多少 ▾</summary>
     <label class="toggle noprint"><input type="checkbox" id="realToggle" checked>換算成今天的錢（扣掉通膨，比較好比較）</label>
     <div class="chartbox" id="chart"></div>
     <div class="legend">
@@ -386,30 +425,19 @@ input:not([type=checkbox]),select{height:50px}
       <span><i style="background:var(--c3)"></i>股票</span>
       <span><i style="background:var(--res)"></i>預備金（不動用）</span>
     </div>
-
-    <details class="adv" id="tables"><summary>看完整表格</summary>
-    <h3 class="sec">每 5 年的資產</h3>
-    <p class="hint" style="margin-bottom:8px">照上面填的支出過日子。活存每年至少留 6 個月的支出（生活費＋特定期間的支出），不夠時依序從定存、股票補。<span id="axisNote"></span></p>
-    <div class="tw"><table id="tblAssets"></table></div>
-
     <h3 class="sec">退休後每年、每月可以花多少</h3>
     <p class="hint" style="margin-bottom:8px" id="spendHint"></p>
-    <div class="tabs noprint" id="spendTabs">
-      <div class="seg"><button type="button" data-v="zero" aria-pressed="true">花到 <span class="ea">95</span> 歲剛好用完</button><button type="button" data-v="keep" aria-pressed="false"><span class="ea">95</span> 歲時保留一筆</button></div>
-    </div>
     <div class="tw scroll"><table id="tblSpend"></table></div>
     </details>
 
-    <h3 class="sec">補充說明</h3>
+    <details class="adv" id="how"><summary>怎麼算的、股市不好會怎樣 ▾</summary>
+    <div class="kpis" id="kpis2"></div>
     <ul class="notes" id="notes"></ul>
-    <ul class="notes">
-      <li>這是簡化的試算：股票用固定的保守報酬計算，沒有算稅、手續費和每年的漲跌，實際結果會有出入。</li>
-      <li>「大約七八成的情況撐得到」是用虛構的人模擬的，假設股票長期平均每年賺 5%、勞保照領。剛退休就連跌三年的話，會降到五成多，跌的隔年少花 1 成可以拉回六成多；勞保變少、活得更久，也會變低。</li>
-      <li>建議每年重新填一次，數字有變就更新。這不是投資建議。</li>
-    </ul>
+    </details>
+    </div>
     <div class="foot noprint">
       <span class="saved" id="saved"></span>
-      <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="clearAll" type="button">全部清空重填</button><button class="btn" type="button" onclick="window.print()">列印／存成 PDF</button></span>
+      <span class="fbtn"><button class="btn ghost" id="bkFoot" type="button">存備份檔</button><button class="btn ghost" id="impFoot" type="button">讀回備份檔</button><button class="btn ghost" type="button" onclick="window.print()">列印</button><button class="btn ghost" id="clearAll" type="button">全部清空重填</button></span>
     </div>
   </section>
 </main>
@@ -488,6 +516,8 @@ input:not([type=checkbox]),select{height:50px}
 (function(){
 "use strict";
 const KEY = 'parents-retire-v1';
+const BKEY = 'retire-book-v1', RKEY = 'rebalance-v3'; // 記下的紀錄；再平衡頁的資料（備份檔要一起存）
+const CALC = '2026-12'; // 算法版本：改了會讓結果不同的規則就要換，跟上次比時會提醒使用者
 const EMPTY = {
   mode:'couple', name1:'', name2:'', endAge:'',
   dadAge:'', dadRet:'', momAge:'', momRet:'', cash:'', td:'', stock:'',
@@ -527,6 +557,35 @@ if (!S.exps) S.exps=[];
 if (!S.saves) S.saves=[];
 if (!S.ltc) S.ltc={type:'', cost:'', yrs:''};
 Object.keys(PH).forEach(id=>{ const el=document.getElementById(id); if(el) el.placeholder=PH[id]; });
+// 整理成固定的格式：紀錄和備份檔都經過這裡，看不懂的值變空白。S 多了欄位，這裡也要加
+const tn=(v,lo,hi)=>{ if(v===''||v==null) return ''; const n=Number(v); return isFinite(n)&&n>=lo&&n<=hi?n:''; };
+const ts=(v)=> v==null?'':String(v).slice(0,40);
+const oneOf=(v,list)=> list.includes(v)?v:list[0];
+const arr=(a,fn)=> (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').slice(0,200).map(fn);
+function tidy(o){
+  if(!o||typeof o!=='object'||!Array.isArray(o.incomes)||!o.lp||typeof o.lp!=='object') return null;
+  const age=v=>tn(v,0,130), amt=v=>tn(v,-1e13,1e13), pct=v=>tn(v,-50,100), un=v=>oneOf(v,['m','y']), who=v=>oneOf(v,['dad','mom']);
+  const lp=x=>{ x=x&&typeof x==='object'?x:{}; return {has:oneOf(x.has,['yes','no']), how:oneOf(x.how,['est','known']), sal:tn(x.sal,0,1e6), yrs:tn(x.yrs,0,80), age:age(x.age), amt:amt(x.amt)}; };
+  const lt=o.ltc&&typeof o.ltc==='object'?o.ltc:{};
+  return {mode:oneOf(o.mode,['couple','single']), name1:ts(o.name1), name2:ts(o.name2), endAge:age(o.endAge),
+    dadAge:age(o.dadAge), dadRet:age(o.dadRet), momAge:age(o.momAge), momRet:age(o.momRet), cash:amt(o.cash), td:amt(o.td), stock:amt(o.stock),
+    incomes:arr(o.incomes,x=>({kind:oneOf(x.kind,['other','work']), name:ts(x.name), amt:amt(x.amt), unit:un(x.unit), who:who(x.who), from:age(x.from), to:age(x.to)})),
+    lp:{dad:lp(o.lp.dad), mom:lp(o.lp.mom)},
+    exps:arr(o.exps,x=>({name:ts(x.name), amt:amt(x.amt), unit:un(x.unit), who:who(x.who), from:age(x.from), to:age(x.to)})),
+    saves:arr(o.saves,x=>({name:ts(x.name), amt:amt(x.amt), unit:un(x.unit), who:who(x.who), target:oneOf(x.target,['stock','td'])})),
+    ltc:{type:oneOf(lt.type,['','home','inst']), cost:amt(lt.cost), yrs:tn(lt.yrs,0,80)},
+    expPre:amt(o.expPre), expPreUnit:un(o.expPreUnit), expPost:amt(o.expPost), expPostUnit:un(o.expPostUnit), reserve:amt(o.reserve), legacy:amt(o.legacy),
+    rCash:pct(o.rCash), rTd:pct(o.rTd), rStock:pct(o.rStock), inf:pct(o.inf), real:o.real!==false, spendMode:'zero'};
+}
+// 紀錄：at 哪天記的、ver 算法版本、s 當時填的全部數字、r 當時的結果（fc 是保守估往後每年年底的總額）
+function tidyBook(o){
+  const big=v=>tn(v,-1e15,1e15)||0;
+  const list=arr(o&&o.list,x=>{ const s=tidy(x.s), at=tn(x.at,1e12,1e13), q=x.r&&typeof x.r==='object'?x.r:{}; if(!s||!at) return null;
+    return {at, ver:ts(x.ver), s, r:{total:big(q.total), max:big(q.max), own:big(q.own), ret:!!q.ret,
+      e:Array.isArray(q.e)&&q.e.length?q.e.slice(0,2).map(v=>tn(v,0,130)||0):null, fc:(Array.isArray(q.fc)?q.fc:[]).slice(0,10).map(big)}}; }).filter(Boolean).sort((a,b)=>a.at-b.at);
+  return {bk:tn(o&&o.bk,0,1e13)||0, list};
+}
+let B; try { B=tidyBook(JSON.parse(localStorage.getItem(BKEY)||'null')); } catch(e){ B=tidyBook(null); }
 const single = ()=> S.mode==='single';
 const endAgeOf = (st)=>{ const v=Number(st.endAge); return (st.endAge===''||st.endAge==null||!isFinite(v))?95:Math.min(110,Math.max(70,Math.round(v))); };
 const nm = (k)=> k==='mom' ? (String(S.name2||'').trim()||'成員 2') : (String(S.name1||'').trim()||(single()?'成員':'成員 1'));
@@ -548,7 +607,6 @@ function fillInputs(){
     const k=seg.dataset.seg; seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===S[k])));
   });
   $('realToggle').checked = S.real!==false;
-  document.querySelectorAll('#spendTabs button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===S.spendMode)));
   applyMode();
 }
 function applyMode(){
@@ -561,7 +619,7 @@ function applyMode(){
   $('hint4').textContent = (one ? '每個月的生活費' : '兩個人一起的生活費') + '，包含吃住、交通、水電、紅包。退休後的也用今天的物價想。房貸這種只付一段時間的，另外填在「想算更準」。';
   renderIncomes(); renderLp(); renderExps(); renderSaves(); renderLtc();
 }
-function updWan(id){ const el=document.querySelector(`[data-wan="${id}"]`); if(el) el.textContent = S[id]===''?'':'約 '+wan(S[id]); }
+function updWan(id){ const el=document.querySelector(`[data-wan="${id}"]`); if(el) el.textContent = upd===1&&lastRec() ? '上次 '+(wan(lastRec().s[id])||'沒填') : S[id]===''?'':'約 '+wan(S[id]); }
 
 simpleIds.forEach(id=>$(id).addEventListener('input',()=>{ S[id]=toNum($(id).value); if(id==='endAge') applyMode(); touched(); }));
 ['name1','name2'].forEach(id=>$(id).addEventListener('input',()=>{ S[id]=$(id).value; applyMode(); touched(); }));
@@ -578,8 +636,6 @@ document.querySelectorAll('[data-seg]').forEach(seg=>{
     touched(); });
 });
 $('realToggle').addEventListener('change',()=>{ S.real=$('realToggle').checked; touched(); });
-document.querySelectorAll('#spendTabs button').forEach(b=>b.addEventListener('click',()=>{
-  S.spendMode=b.dataset.v; document.querySelectorAll('#spendTabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); touched(); }));
 // 按兩次確認（不用 confirm 視窗，有些瀏覽器會擋）
 function twoTap(btn,label,ask,fn){
   let armed=false, tm;
@@ -588,7 +644,7 @@ function twoTap(btn,label,ask,fn){
     clearTimeout(tm); armed=false; btn.textContent=label; fn();
   });
 }
-twoTap($('clearAll'),'全部清空重填','再按一次確認清空',()=>{ S=JSON.parse(JSON.stringify(EMPTY)); fillInputs(); touched(); });
+twoTap($('clearAll'),'全部清空重填','再按一次確認清空',()=>{ S=JSON.parse(JSON.stringify(EMPTY)); upd=0; fillInputs(); touched(); });
 
 /* ---------- 收入列 ---------- */
 function renderIncomes(){
@@ -922,7 +978,7 @@ const ageHead = ()=> single()? `年紀（${nm('dad')}）` : `年紀（${nm('dad'
 
 /* ---------- 存摺內頁 ---------- */
 // 一列是一年：左邊那年的年紀，右邊是年底剩多少。預設只列重點年，錢用完那年就停
-let bookEvery=false, bookTm=null, bookLast=null;
+let bookEvery=false, bookLast=null;
 function bookRows(base, P, real){
   const end = base.depleted==null ? base.N : base.depleted, out=[];
   const who = P.single ? ['dad'] : ['dad','mom'];
@@ -933,7 +989,7 @@ function bookRows(base, P, real){
       if(P.incomes.some(x=>x.kind==='lp'&&x.who===k&&Math.max(x.from,now)===ages[k])) ev.push(pre+'開始領勞保'); });
     const dead=y===base.depleted;
     if(!dead && y===base.belowReserve) ev.push('動用預備金');
-    if(!(bookEvery || y===1 || y===end || ages.dad%5===0 || ev.length)) continue;
+    if(!(bookEvery || y===1 || y===end || ages.dad%10===0 || ev.length)) continue;
     const g=real?Math.pow(1+P.inf,y-1):1;
     out.push({age:P.single?`${ages.dad} 歲`:`${ages.dad}／${ages.mom} 歲`, ev, dead, bal:Math.max(0,r.total)/(real?r.defl:1), inn:r.income/g, exp:r.expense/g});
   }
@@ -943,20 +999,157 @@ function bookLi(o){
   const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
   const li=el('li',o.dead?'x':''), a=el('span','a',o.age+(o.dead?'　存款用完':'')), c=el('span','c');
   o.ev.forEach(t=>a.appendChild(el('span','st',t)));
-  c.append(el('span','',`收入 ${wan(o.inn)}`), el('span','',`花掉 ${wan(o.exp)}`));
+  if(bookEvery) c.append(el('span','',`收入 ${wan(o.inn)}`), el('span','',`花掉 ${wan(o.exp)}`));
   if(o.dead) c.append(el('span','','之後只剩每年的收入可以用'));
-  li.append(a, el('span','bal',wan(o.bal)), c); return li;
+  li.append(a, el('span','bal',wan(o.bal))); if(c.firstChild) li.append(c); return li;
 }
-function renderBook(base, P, real, anim){
-  clearInterval(bookTm); bookTm=null; bookLast=[base,P,real];
-  const L=$('book'), rows=bookRows(base,P,real); L.replaceChildren(); $('bookGo').textContent='刷簿子';
-  if(!anim){ rows.forEach(o=>L.appendChild(bookLi(o))); return; }
-  let i=0; $('bookGo').textContent='直接看完';
-  bookTm=setInterval(()=>{ if(i>=rows.length){ clearInterval(bookTm); bookTm=null; $('bookGo').textContent='刷簿子'; return; }
-    const li=bookLi(rows[i++]); li.classList.add('new'); L.appendChild(li); },240);
+function renderBook(base, P, real){
+  bookLast=[base,P,real]; $('book').className='book'+(B.list.length?' fut':'');
+  $('book').replaceChildren(...bookRows(base,P,real).map(bookLi));
 }
-$('bookGo').addEventListener('click',()=>{ if(bookLast) renderBook(...bookLast, bookTm===null); });
-$('bookAll').addEventListener('click',()=>{ bookEvery=!bookEvery; $('bookAll').setAttribute('aria-pressed',String(bookEvery)); $('bookAll').textContent=bookEvery?'只列重點':'每年都列'; if(bookLast) renderBook(...bookLast,false); });
+$('bookAll').addEventListener('click',()=>{ bookEvery=!bookEvery; $('bookAll').setAttribute('aria-pressed',String(bookEvery)); $('bookAll').textContent=bookEvery?'只列重點':'看每年收支'; if(bookLast) renderBook(...bookLast); });
+
+/* ---------- 記一筆、跟上次比 ---------- */
+let upd=0, bkWas=null, asking=false, recNew=false, recAll=false, recEdit=false, bkMsg='', now=null; // upd：1 更新數字、2 清空或缺數字要重填；now：目前畫面上的結果
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+const btn=(x,c,fn)=>{const b=el('button','btn '+c,x); b.type='button'; b.addEventListener('click',fn); return b;};
+const lastRec=()=> B.list[B.list.length-1];
+const yrsSince=(a,b)=> ((b||Date.now())-a)/(365.25*864e5);
+const day=(a)=>{ const d=new Date(a); return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`; };
+const ymd=(a)=>{ const d=new Date(a); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`; };
+const month=(a)=>{ const d=new Date(a); return `${d.getFullYear()} 年 ${d.getMonth()+1} 月`; };
+const hun=(x)=>fmt(Math.floor((x/12+1)/100)*100); // 每月，取到百元
+const sig=(s)=>JSON.stringify(inputsFrom(tidy(s))); // 會影響結果的數字有沒有變
+const changed=()=> !lastRec() || sig(S)!==sig(lastRec().s);
+const saveBook=()=>{ try{ localStorage.setItem(BKEY,JSON.stringify(B)); localStorage.setItem(KEY,JSON.stringify(S)); return true; }catch(e){ return false; } };
+const early=(r)=> r.e ? r.e.join('／')+' 歲' : '';
+// 填的數字，給人看的寫法
+function facts(s){
+  const P=inputsFrom(s), one=P.single, m=v=>fmt(v)+' 元', two=(a,b)=>one?`${a} 歲`:`${a}／${b} 歲`, mon=v=>m(v/12);
+  const span=x=>(x.from!=null?`${x.from} 歲起`:'')+(x.to!=null?`到 ${x.to} 歲`:''), many=(l)=>l.map(x=>mon(x.annual)+(span(x)?`（${span(x)}）`:'')).join('、')||'沒有';
+  return [['現在幾歲',two(P.dadAge,P.momAge)],['想幾歲退休',two(P.dadRet,P.momRet)],['活存',m(P.cash)],['定存',m(P.td)],['股票',m(P.stock)],
+    ['薪水（每月）',mon(P.incomes.filter(x=>x.kind==='work').reduce((t,x)=>t+x.annual,0))],['勞保年金（每月）',many(P.incomes.filter(x=>x.kind==='lp'))],['其他收入（每月）',many(P.incomes.filter(x=>x.kind==='other'))],
+    ['現在的生活費（每月）',mon(P.expPre)],['退休後的生活費（每月）',mon(P.expPost)],['特定期間的支出（每月）',many(P.exps)],['定期定額（每月）',mon(P.saves.reduce((t,x)=>t+x.annual,0))],
+    ['預備金',m(P.reserve)],['另外留下的錢',m(P.legacy)],['算到幾歲',P.endAge+' 歲'],
+    ...[['活存利率','rCash'],['定存利率','rTd'],['股票年報酬','rStock'],['通膨','inf']].map(([n,k])=>[n,Math.round(P[k]*1000)/10+'%'])];
+}
+function renderCmp(ch){
+  const box=$('cmp'), n=B.list.length, a=ch?B.list[n-1]:B.list[n-2]; box.replaceChildren(); box.hidden=!a; if(!a) return;
+  const at=ch?Date.now():lastRec().at, p=a.r, q=now.r;
+  const dif=(d,unit)=> !d?'沒變':(d>0?'多 ':'少 ')+unit(Math.abs(d)), row=(l,v)=>{ const e=el('div','dif'); e.append(el('span','',l),el('b','',v)); box.appendChild(e); };
+  box.appendChild(el('h3','',`跟上次比（${new Date(a.at).getMonth()===new Date(at).getMonth()&&new Date(a.at).getFullYear()===new Date(at).getFullYear()?day(a.at):month(a.at)}）`));
+  row('存款和股票',dif(Math.round((q.total-p.total)/1e3)*1e3,wan));
+  row('退休後每月最多花',dif(toNum(hun(q.max))-toNum(hun(p.max)),v=>fmt(v)+' 元'));
+  if(!q.ret&&!p.ret) row('最早可以退休', !q.e?'延後 15 年也不夠':early(q)+(!p.e?'':q.e[0]===p.e[0]?'，沒變':q.e[0]<p.e[0]?`，早 ${p.e[0]-q.e[0]} 年`:`，晚 ${q.e[0]-p.e[0]} 年`));
+  if(q.ret&&q.max>q.own*1.2) box.appendChild(el('p','hint','可以花的比你打算花的多不少，可以重新評估。真的要多花，一次最多加 1 成比較穩。')).style.margin='8px 0 0';
+  const A=facts(a.s), Z=facts(tidy(S)), L=Z.map((z,i)=>[z[0],A[i][1],z[1]]).filter(x=>x[1]!==x[2]);
+  const d=el('details','adv'), ul=el('ul','chg'), y=yrsSince(a.at,at), k=Math.min(p.fc.length,Math.floor(y));
+  d.appendChild(el('summary','',`看改了哪些數字（${L.length} 項）▾`));
+  L.forEach(x=>{ const li=el('li'); li.append(el('span','',x[0]),el('div','',`${x[1]} → ${x[2]}`)); ul.appendChild(li); }); d.appendChild(ul);
+  if(y>=.9&&y<=p.fc.length){ const g=i=>i?p.fc[i-1]:p.total, v=g(k)+(k<p.fc.length?(g(k+1)-g(k))*(y-k):0);
+    d.appendChild(el('p','hint',`上次用保守的算法估，這時候大約會有 ${wan(v)}，實際是 ${wan(q.total)}。存款、股價、花費都會影響，這裡分不出是哪一個。`)); }
+  if(a.ver!==CALC) d.appendChild(el('p','hint','這中間網站改過算法，差別有一部分是這個原因。'));
+  d.appendChild(el('p','hint','兩次的金額都是當時的錢，沒有扣掉物價。')); box.appendChild(d);
+}
+function record(replace){
+  const it={at:Date.now(), ver:CALC, s:tidy(S), r:now.r};
+  if(replace) B.list.pop(); B.list.push(it); asking=false; upd=0; recNew=true; bkMsg=saveBook()?'':'這個瀏覽器不能保存紀錄，請現在就存備份檔。';
+  fillInputs(); render(); $('result').scrollIntoView({block:'start'});
+}
+function startUpd(){
+  upd=1; // 年紀是哪一筆紀錄開始這樣填的，從那天算過了幾年，幫忙加上去
+  const L=lastRec(), same=x=>x.s.dadAge===S.dadAge&&(single()||x.s.momAge===S.momAge); let i=B.list.length-1, y=0;
+  if(same(L)){ while(i>0&&same(B.list[i-1])) i--; y=Math.floor(yrsSince(B.list[i].at)+1/12); }
+  if(y>0){ S.dadAge=n0(S.dadAge)+y; if(S.momAge!=='') S.momAge=n0(S.momAge)+y; $('ageNote').textContent=`過了 ${y} 年，年紀已經幫你加 ${y} 歲，不對請改。`; }
+  $('ageNote').hidden=y<=0; $('form').classList.add('upd'); $('lpCard').classList.remove('open'); fillInputs(); touched(); $('form').scrollIntoView({block:'start'});
+}
+function renderRec(ch){
+  const box=$('rec'), L=lastRec(), d=el('div'); box.replaceChildren(); let msg='';
+  const nd=new Date(), od=L&&new Date(L.at), sameM=L&&od.getFullYear()===nd.getFullYear()&&od.getMonth()===nd.getMonth();
+  if(asking&&ch&&sameM){ msg=`這個月已經記過一筆（${od.getMonth()+1} 月 ${od.getDate()} 日）。通常選更新，會蓋掉那筆；想留著兩份比較，才另外記一筆。`;
+    d.append(btn('更新那筆','solid',()=>record(true)),btn('另外記一筆','',()=>record(false)),btn('先不要','ghost',()=>{asking=false; render();})); }
+  else if(ch){ asking=false; msg=L?'數字改過了，還沒記下來。':'按了才會留下紀錄，下次就能看到差多少。';
+    d.append(btn('記一筆','solid',()=>{ if(sameM){ asking=true; render(); } else record(false); })); if(L&&!upd) d.append(btn('繼續改','',startUpd)); }
+  else { const need=L.at>B.bk;
+    msg=bkMsg||(need?(recNew?'記好了。':'')+'這次還沒備份。存一個備份檔，資料不見時才找得回來。':'');
+    if(!upd) d.append(btn(yrsSince(L.at)>.8?'更新今年的數字':'更新數字',need?'':'solid',startUpd));
+    d[need?'prepend':'append'](btn('存備份檔',need?'solid':'',()=>backup(false)));
+    if(bkWas!=null) d.append(btn('沒看到檔案','ghost',()=>{ B.bk=bkWas; bkWas=null; bkMsg='那這次沒存成，紀錄還是只在這裡。'+APPTIP; saveBook(); render(); })); }
+  if(msg) box.appendChild(el('p','',msg)); box.appendChild(d);
+}
+function renderRecs(){
+  const n=B.list.length, L=$('recs'), from=recAll||n<=4?0:n-4; L.replaceChildren(); $('recBar').hidden=!n; if(!n) return;
+  if(from) { const li=el('li','old'), b=el('button','linkbtn noprint',`前面還有 ${from} 筆 ▾`); b.type='button'; b.addEventListener('click',()=>{recAll=true; renderRecs();}); li.appendChild(b); L.appendChild(li); }
+  B.list.slice(from).forEach((x,i,a)=>{
+    const li=el('li',recNew&&i===a.length-1?'new':''), c=el('span','c'), dup=B.list.filter(z=>month(z.at)===month(x.at)).length>1;
+    c.append(el('span','',`每月最多花 ${hun(x.r.max)}`), el('span','',x.r.ret?`打算花 ${fmt(x.r.own/12)}`:x.r.e?`最早 ${early(x.r)}退休`:'延後 15 年也不夠'));
+    li.append(el('span','a',dup?day(x.at):month(x.at)), el('span','bal',wan(x.r.total)||'0 萬'), c);
+    if(recEdit){ const b=btn('刪掉這筆','ghost rm',()=>{}); twoTap(b,'刪掉這筆','再按一次就刪掉',()=>{ B.list.splice(from+i,1); if(!B.list.length){ upd=0; recEdit=false; } bkMsg=''; bkWas=null; saveBook(); fillInputs(); render(); }); li.appendChild(b); }
+    L.appendChild(li); });
+  $('recEdit').textContent=recEdit?'整理好了':'整理紀錄'; $('recEdit').setAttribute('aria-pressed',String(recEdit));
+}
+$('recEdit').addEventListener('click',()=>{ recEdit=!recEdit; renderRecs(); });
+$('updAll').addEventListener('click',()=>{ $('form').classList.remove('upd'); layout(true); });
+$('updSee').addEventListener('click',()=>$('result').scrollIntoView({block:'start'}));
+$('updBack').addEventListener('click',()=>{ S=JSON.parse(JSON.stringify(lastRec().s)); upd=0; fillInputs(); touched(); $('result').scrollIntoView({block:'start'}); });
+$('lpSum').querySelector('button').addEventListener('click',()=>{ $('lpCard').classList.add('open'); layout(true); });
+// 有紀錄的人先看狀況，表單收起來；沒有紀錄（或數字不完整）就先填
+function layout(ok){
+  const L=lastRec(), f=$('form'); if(!L) upd=0; else if(!ok&&!upd) upd=2;
+  if(upd!==1) f.classList.remove('upd');
+  const q=f.classList.contains('upd');
+  f.hidden=!!L&&!upd; $('updHd').hidden=upd!==1; $('updBar').hidden=!upd; $('updAll').hidden=!q;
+  $('lpSum').hidden=!q||$('lpCard').classList.contains('open');
+  { const l=inputsFrom(S).incomes.filter(x=>x.kind==='lp'); $('lpSum').firstChild.textContent='沿用上次：'+(l.length?l.map(x=>`每月 ${fmt(x.annual/12)} 元，${x.from} 歲開始領`).join('；'):'沒有勞保年金'); }
+  $('lead').textContent = L ? '每年回來更新一次。' : `先填幾題，看看錢夠不夠用到 ${endAgeOf(S)} 歲，退休後每個月可以花多少。`;
+  $('priv').hidden=!!L; $('privS').hidden=!L;
+  $('resH').textContent = L&&!upd ? '目前的狀況' : '試算結果'; $('resSub').hidden=!L; $('resBody').hidden=!ok;
+  if(L){ const y=Math.floor(yrsSince(L.at)+1/12); $('resSub').replaceChildren(el('span','',`上次記錄 ${ymd(L.at)}${y>0?`（${y} 年前）`:''}`),' ',el('span','',B.bk?'備份 '+ymd(B.bk):'還沒備份')); }
+  $('impTop').hidden=!!L||ok;
+}
+
+/* ---------- 備份檔 ---------- */
+// 兩頁的資料放在同一個檔案，只存到使用者自己的裝置
+const readReb=()=>{ try{ const o=JSON.parse(localStorage.getItem(RKEY)||'null'); return okReb(o)?o:null; }catch(e){ return null; } };
+const okReb=(o)=> !!o&&typeof o==='object'&&Array.isArray(o.cats)&&o.cats.length<=200&&o.cats.every(c=>c&&typeof c==='object'&&(c.items==null||(Array.isArray(c.items)&&c.items.every(h=>h&&typeof h==='object'))));
+const APPTIP='如果是從 LINE 這類 App 打開網頁，可能不能存檔，資料也跟 Safari、Chrome 分開。請改用 Safari 或 Chrome 打開，在那邊填。';
+if(/ Line\/|FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent)){ $('appTip').hidden=false; $('appTip').textContent=APPTIP; }
+async function backup(foot){
+  const at=Date.now(), d=new Date(at), p=v=>String(v).padStart(2,'0'), data={[KEY]:tidy(S), [BKEY]:{list:B.list}}, reb=readReb(); if(reb) data[RKEY]=reb;
+  const name=`退休存摺備份-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`, file=new File([JSON.stringify({app:'retire-calculation',fmt:1,at,data},null,1)],name,{type:'application/json'});
+  let where='在「下載」裡';
+  if(navigator.standalone&&navigator.canShare&&navigator.canShare({files:[file]})){ // 從 iPhone 主畫面打開的沒有下載，改用分享選單存
+    try{ await navigator.share({files:[file]}); where='在你剛剛選的地方'; }catch(e){ return; } }
+  else { const url=URL.createObjectURL(file), a=el('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),6e4); }
+  const was=B.bk; B.bk=at; saveBook(); render();
+  if(foot===true||changed()) $('saved').textContent=`備份檔${where}，請收好`;
+  if(changed()) return;
+  bkWas=was; bkMsg=`備份檔${where}，裡面有你的財務數字，請收好。`+(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone?'也可以把這個網頁加到主畫面，比較不會被清掉；主畫面那個是另外一份，打開後把備份檔讀回來就好。':''); render();
+}
+const has=(s)=> !!s && JSON.stringify(inputsFrom(s))!==JSON.stringify(inputsFrom(tidy(EMPTY)));
+async function readBackup(file){
+  const box=$('impBox'), bye=()=>{box.hidden=true; box.replaceChildren();}, show=(h,ps,bs)=>{ const d=el('div'); d.append(...bs); box.replaceChildren(el('h2','',h),...ps.map(x=>el('p','hint',x)),d); box.hidden=false; box.scrollIntoView({block:'center'}); };
+  let o=null; try{ if(file.size<=5e6) o=JSON.parse(await file.text()); }catch(e){}
+  const D=o&&o.app==='retire-calculation'&&o.data&&typeof o.data==='object'?o.data:null;
+  if(D&&o.fmt>1) return show('這份備份比較新',['請先重新整理這個網頁再讀一次。現在的資料沒有動到。'],[btn('知道了','',bye)]);
+  const s=D&&tidy(D[KEY]), at=o&&tn(o.at,1e12,1e13);
+  if(!s||!at) return show('讀不到這個檔案',['請選檔名是「退休存摺備份」開頭的檔案。現在的資料沒有動到。'],[btn('知道了','',bye)]);
+  const bk=tidyBook(D[BKEY]), reb=okReb(D[RKEY])?D[RKEY]:null, old=[has(S)&&'現在填的數字',B.list.length&&`${B.list.length} 筆紀錄（最新是 ${day(lastRec().at)}）`,reb&&readReb()&&'資產再平衡的資料'].filter(Boolean);
+  const ps=[`這是 ${day(at)} 存的，裡面有：填的數字、${bk.list.length} 筆紀錄${reb?'、資產再平衡的資料':'（沒有資產再平衡的資料，那頁不會動）'}。`];
+  if(old.length) ps.push(`讀回來會蓋掉這台裝置的${old.join('、')}。`);
+  if(lastRec()&&(!bk.list.length||lastRec().at>bk.list[bk.list.length-1].at)) ps.push('注意：這台裝置有比備份更新的紀錄，蓋掉就沒了。');
+  show(old.length?'要換成備份的資料嗎？':'找到備份了',ps,[btn(old.length?'換成備份的':'讀回來','solid',()=>{
+    clearTimeout(saveTimer); const put=[[KEY,s],[BKEY,{list:bk.list,bk:at}]]; if(reb) put.push([RKEY,reb]);
+    const was=put.map(([k])=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } });
+    try{ put.forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v))); location.reload(); }
+    catch(e){ try{ put.forEach(([k],i)=>{ was[i]==null?localStorage.removeItem(k):localStorage.setItem(k,was[i]); }); }catch(x){} show('存不進這個瀏覽器',['可能是無痕模式或空間不夠。現在的資料沒有動到。'],[btn('知道了','',bye)]); }
+  }),...(old.length?[btn('先備份現在的','',()=>backup(true))]:[]),btn('先不要','',bye)]);
+}
+$('impFile').addEventListener('change',()=>{ const f=$('impFile').files[0]; $('impFile').value=''; if(f) readBackup(f); });
+['impTop','impFoot'].forEach(i=>$(i).addEventListener('click',()=>$('impFile').click()));
+$('bkFoot').addEventListener('click',()=>backup(true));
+// 開了兩個分頁時，另一頁記了新的一筆，這頁要跟上，才不會互相蓋掉
+window.addEventListener('storage',e=>{ if(e.key!==BKEY) return; try{ B=tidyBook(JSON.parse(e.newValue)); }catch(x){ return; } render(); });
 
 /* ---------- 畫面 ---------- */
 function valid(P){
@@ -984,7 +1177,7 @@ function render(){
   const V=$('verdict'), K=$('kpis');
   if(msgs.length){
     V.className='verdict bad'; V.replaceChildren(); msgs.forEach(m=>{const d=document.createElement('div'); d.textContent=m; V.appendChild(d);});
-    K.replaceChildren(); clearInterval(bookTm); $('book').replaceChildren(); $('alerts').replaceChildren(); $('chart').replaceChildren(); $('tblAssets').replaceChildren(); $('tblSpend').replaceChildren(); $('notes').replaceChildren(); $('spendHint').textContent=$('bookHint').textContent='';
+    layout(false);
     return;
   }
   const base=simulate(P,null);
@@ -992,13 +1185,12 @@ function render(){
   const last=base.rows[base.rows.length-1];
   const ok=enough(P,0), okAvg=enough(avg,0);
   const pc=(x)=>Math.round(x*1000)/10+'%', assume=`股票每年 ${pc(P.rStock)}、物價每年 ${pc(P.inf)}`;
-  $('bookHint').textContent=`你填的平均是股票 ${pc(avg.rStock)}、物價 ${pc(avg.inf)}。為了運氣不好也撐得住，這裡故意算差一點：${assume}。這不是在預測股票只會賺這麼少。`;
-  const sZero=maxSpend(P,0), sKeep=maxSpend(P,P.legacy);
-  const sPick = S.spendMode==='keep'? sKeep : sZero;
+  $('bookHint').textContent=real?'金額是今天的錢，用比較保守的股市和物價算。':'金額是當年的錢，用比較保守的股市和物價算。';
+  const sMax=maxSpend(P,P.legacy); // 有填想留下的錢就留著，才不會照建議花卻被說不夠
 
   // 最早可退休
   let earliest=null;
-  const maxEarly = Math.max(P.dadRet-P.dadAge, P.momRet-P.momAge);
+  const maxEarly = Math.max(0, P.dadRet-P.dadAge, P.momRet-P.momAge); // 已經退休好幾年的也算 0
   for(let s=-maxEarly; s<=15; s++){ if(enough(P,s)){ earliest=s; break; } }
 
   // verdict
@@ -1008,7 +1200,7 @@ function render(){
   if(ok){
     V.className='verdict good';
     big.textContent=`照目前的假設，錢可以用到 ${P.endAge} 歲`;
-    p.textContent=`到 ${P.endAge} 歲時預計還有 ${wan(real?last.total/last.defl:last.total)}${real?'（今天的錢）':''}${P.reserve>0?'，':'。'}${P.reserve>0?'而且一直都保有醫療／長照預備金。':''}這是用比平均差的股市算的（${assume}），不是保證，建議每年重算一次。`;
+    p.textContent=`到 ${P.endAge} 歲時預計還有 ${wan(real?last.total/last.defl:last.total)}${real?'（今天的錢）':''}${P.reserve>0?'，':'。'}${P.reserve>0?'而且一直都保有醫療／長照預備金。':''}這是用比平均差的股市算的。`;
   } else if(okAvg){
     V.className='verdict mid';
     big.textContent='勉強夠用，股市不好就可能不夠';
@@ -1024,18 +1216,16 @@ function render(){
   V.append(big,p);
   if(earliest!=null && maxEarly===0){ /* 已經退休，不用提早／延後建議 */ }
   else if(earliest!=null){
-    const e=document.createElement('div'); e.style.marginTop='8px';
+    const e=document.createElement('div');
     const dR=Math.max(P.dadAge,P.dadRet+earliest), mR=Math.max(P.momAge,P.momRet+earliest);
-    const hasEst=P.incomes.some(x=>x.est), hasKnown=P.incomes.some(x=>x.kind==='lp'&&!x.est);
-    const early=(P.incomes.some(x=>x.kind==='lp')?'勞保還是要等到你選的年紀才開始領。':'')+(hasEst?'提早退休會少掉的勞保年資，已經扣掉了。':'')+(hasKnown?'直接填金額的勞保沒辦法扣，提早退休實際會領比較少。':'')+'剛退休就遇到股市大跌的話，還是可能不夠，所以別抓太緊。';
     const who2 = P.single ? `${dR} 歲` : `${nm('dad')} ${dR} 歲、${nm('mom')} ${mR} 歲`;
-    if(earliest<0 && dR===P.dadAge && mR===P.momAge) e.textContent = P.single ? `同樣的假設下，現在就退休也可以用到 ${P.endAge} 歲。${early}` : `同樣的假設下，兩位現在就退休也可以用到 ${P.endAge} 歲。${early}`;
-    else if(earliest<0) e.textContent=`最早大約 ${who2}可以退休。${early}`;
+    if(earliest<0 && dR===P.dadAge && mR===P.momAge) e.textContent = P.single ? `同樣的假設下，現在就退休也可以用到 ${P.endAge} 歲，但別抓太緊。` : `同樣的假設下，兩位現在就退休也可以用到 ${P.endAge} 歲，但別抓太緊。`;
+    else if(earliest<0) e.textContent=`照現在的存法和花法，最早大約 ${who2}可退休，別抓太緊。`;
     else if(earliest===0) e.textContent='目前填的退休年齡剛好可行，再提早就不夠了。';
     else e.textContent=`如果${P.single?'':'兩位都'}延後 ${earliest} 年退休（${who2}），${okAvg?'會穩很多':`錢就夠用到 ${P.endAge} 歲`}。`;
     V.appendChild(e);
   } else if(!ok && maxEarly>0){
-    const e=document.createElement('div'); e.style.marginTop='8px'; e.textContent='即使延後 15 年退休也不夠，建議檢查支出是否填太高。'; V.appendChild(e);
+    const e=document.createElement('div'); e.textContent='即使延後 15 年退休也不夠，建議檢查支出是否填太高。'; V.appendChild(e);
   }
   if(!ok){
     const show=(annual,unit)=> unit==='y' ? `每年 ${fmt(Math.round(annual/1000)*1000)} 元` : `每月 ${fmt(Math.round(annual/12/100)*100)} 元`;
@@ -1058,17 +1248,15 @@ function render(){
       d.textContent='光靠減少支出也不夠，需要增加收入、延後退休，或降低預備金與保留的金額。';
     }
     const n=document.createElement('div'); n.className='hint'; n.style.margin='6px 0 0'; n.textContent='金額是今天的錢，以後會隨物價自動調高。'+(maxEarly>0?'也可以搭配上面延後退休的建議一起看。':'');
+    if(maxEarly===0 && sg.type==='post' && sg.post<P.expPost*0.9) n.textContent=`一次降不下來的話，先少花 1 成（每月 ${hun(P.expPost*0.9)} 元），從旅遊這類可以省的開始，明年再算一次。`+n.textContent;
     box.append(t,d,n); V.appendChild(box);
   }
 
-  // KPIs
-  K.replaceChildren();
+  // 主要的數字只放一個：每月最多花多少，和打算花的差多少
+  K.replaceChildren(); $('kpis2').replaceChildren();
   const postExp = P.expPost;
-  const kp=(cls,l,v,s)=>{const d=document.createElement('div'); d.className='kpi '+(cls||''); const a=document.createElement('div'); a.className='l'; a.textContent=l; const b=document.createElement('div'); b.className='v'; b.textContent=v; const c=document.createElement('div'); c.className='s'; c.textContent=s; d.append(a,b,c); K.appendChild(d);};
-  kp('', '現在的存款與投資', wan(P.cash+P.td+P.stock), `活存 ${wan(P.cash)}・定存 ${wan(P.td)}・股票 ${wan(P.stock)}`);
-  const aZero=maxSpend(avg,0), aBase=simulate(avg,null);
-  const hun=(x)=>fmt(Math.floor((x/12+1)/100)*100); // 每月，取到百元
-  kp('', '股市照平均走，每月最多', hun(aZero)+' 元', '風險比較高：模擬大約只有一半的情況撐得到最後，不要當成固定開銷。');
+  const kp=(box,cls,l,v,s)=>{const d=document.createElement('div'); d.className='kpi '+(cls||''); const a=document.createElement('div'); a.className='l'; a.textContent=l; const b=document.createElement('div'); b.className='v'; b.textContent=v; d.append(a,b); s.filter(Boolean).forEach(x=>d.appendChild(el('div','s',x))); box.appendChild(d);};
+  const aMax=maxSpend(avg,P.legacy), aBase=simulate(avg,null);
   const retYrs = Math.max(0, base.N - base.fullRetY);
   const rr = aBase.rows[Math.min(base.fullRetY, base.N)];
   const stockSh = rr && rr.total>0 ? Math.max(0, rr.stock)/rr.total : 0;
@@ -1080,34 +1268,39 @@ function render(){
   const y0=base.fullRetY, ageAt=(w)=>(w==='mom'?P.momAge:P.dadAge)+y0;
   const lpNow = P.incomes.filter(x=>x.kind==='lp' && ageAt(x.who)>=x.from).reduce((t,x)=>t+x.annual,0)
     - P.exps.filter(x=>x.to==null||ageAt(x.who)<=x.to).reduce((t,x)=>t+x.annual,0);
-  const safeM = Math.min(sZero, Math.max(aZero*safeK, lpNow));
-  const own = P.expPost; // 使用者填的退休後支出
-  const ownTxt = own<=sZero+12 ? `你填的每月 ${fmt(own/12)} 元沒有超過。` : own<=aZero+12 ? `你填的每月 ${fmt(own/12)} 元超過了，股市不好的年份要省一點。` : `你填的每月 ${fmt(own/12)} 元超過太多，錢會提早用完。`;
-  kp('a safe', '建議退休後每月最多花', hun(sZero)+' 元',
-    `${ownTxt}這是生活費總額，勞保也算在裡面，花到 ${P.endAge} 歲${P.reserve>0?`還留著預備金 ${wan(P.reserve)}`:'剛好用完'}（今天的錢）。用隨機漲跌的股市模擬，多數人照這樣花，大約七八成的情況撐得到。${stockSh>0?'股市大跌的隔年先少花 1 成，會更撐得住。':''}想要股市很差也不怕，固定開銷抓在每月 ${hun(safeM)} 元以內。`);
-  kp('a', `${P.endAge} 歲時保留一筆的話`, fmt(sKeep/12)+' 元', (P.legacy>0 ? `每月可花，保留 ${wan(P.legacy)}＋預備金` : '還沒填想多留下的錢，所以跟上面一樣'));
-  const diff = sPick - postExp;
-  kp('', '跟填的退休後支出比', (diff>=0?'每月多 ':'每月少 ')+fmt(Math.abs(diff)/12)+' 元', `填的支出每月 ${fmt(postExp/12)} 元`);
+  const safeM = Math.min(sMax, Math.max(aMax*safeK, lpNow));
+  const shown = Math.floor((sMax/12+1)/100)*100, gap = Math.round(postExp/12)-shown; // 差多少用畫面上的數字算，加減才對得起來
+  const working = P.incomes.some(x=>x.kind==='work' && x.annual>0 && (x.who==='mom'?P.momRet>P.momAge:P.dadRet>P.dadAge));
+  const noLt = P.incomes.some(x=>x.kind==='lp') && !P.incomes.some(x=>x.kind==='other' && x.annual>0); // 有勞保、沒填其他收入
+  const kept=[P.reserve>0?`預備金 ${wan(P.reserve)}`:'', P.legacy>0?`另外留的 ${wan(P.legacy)}`:''].filter(Boolean).join('、');
+  kp(K,'a safe','建議退休後每月最多花',hun(sMax)+' 元',[
+    `你打算花 ${fmt(postExp/12)} 元，`+(!ok&&gap<=0&&base.belowReserve!=null&&base.belowReserve<=base.fullRetY?'退休後夠用；問題是退休前就會動到預備金。':gap<=0?(gap>-100?'剛好。':`比這個少 ${fmt(-gap)} 元。`):`超過 ${fmt(gap)} 元。`),
+    noLt&&working?'還沒算勞退（公司幫你提撥的退休金），可能算少了。知道金額可以加在「其他收入」。':'',
+    `不是保證：模擬起來，大約七八成的情況撐得到 ${P.endAge} 歲${kept?'、還留著'+kept:''}，兩三成會提早用完，所以每年要回來看。這是生活費總額，勞保也算在裡面。`]);
+  kp($('kpis2'),'','股市照平均走，每月最多',hun(aMax)+' 元',['風險比較高：模擬大約只有一半的情況撐得到最後，不要當成固定開銷。']);
+  kp($('kpis2'),'','股市很差也不怕',hun(safeM)+' 元',[`想要股市很差也撐得住，固定開銷抓在每月 ${hun(safeM)} 元以內。`]);
 
-  drawChart(base, P, real);
-  tableAssets(base, P, real);
-  tableSpend(P, sPick, real);
-  renderBook(base, P, real, false);
+  now={r:{total:P.cash+P.td+P.stock, max:sMax, own:postExp, ret:maxEarly===0,
+    e:maxEarly===0||earliest==null?null:(P.single?[Math.max(P.dadAge,P.dadRet+earliest)]:[Math.max(P.dadAge,P.dadRet+earliest),Math.max(P.momAge,P.momRet+earliest)]), fc:base.rows.slice(1,11).map(x=>Math.round(x.total))}};
+  const ch=changed(); if(ch){ recNew=false; bkMsg=''; bkWas=null; }
+  layout(true); renderCmp(ch); renderRec(ch); renderRecs(); recNew=recNew&&!ch;
+  if($('charts').open) drawChart(base, P, real);
+  tableSpend(P, sMax, real);
+  renderBook(base, P, real);
 
-  $('axisNote').textContent = P.single ? '' : `表格與圖表的年紀依序是 ${nm('dad')}／${nm('mom')}。`;
   $('spendHint').textContent = `從${P.single?'':'兩位都'}退休那年（${ageWho({dad:P.dadAge+base.fullRetY, mom:P.momAge+base.fullRetY})}）開始算，包含勞保年金等退休後收入。「今天的錢」每年都一樣；「當年的金額」會隨物價上漲變多，實際買到的東西差不多。`;
 
   // notes
   const N=$('notes'); N.replaceChildren();
   const add=(t)=>{const li=document.createElement('li'); li.textContent=t; N.appendChild(li);};
-  const A=$('alerts'); A.replaceChildren();
-  const alert=(t,warn)=>{const d=document.createElement('div'); d.className='alert'+(warn?' warn':''); const i=document.createElement('span'); i.className='ic'; i.textContent=warn?'⚠️':'💡'; const x=document.createElement('div'); if(Array.isArray(t)){ const h=document.createElement('b'); h.textContent=t[0]; x.appendChild(h); const ul=document.createElement('ul'); ul.style.cssText='margin:4px 0 0;padding-left:1.2em'; t.slice(1).forEach(z=>{const li=document.createElement('li'); li.textContent=z; li.style.marginTop='3px'; ul.appendChild(li);}); x.appendChild(ul); } else x.textContent=t; d.append(i,x); if(warn){ const f=A.querySelector('.alert:not(.warn)'); A.insertBefore(d,f); } else A.appendChild(d); return x;};
+  // 提醒照重要程度排（數字小的先），只露出三則，其他收起來
+  const A=$('alerts'), all=[];
+  const alert=(rank,t,warn)=>{const d=el('div','alert'+(warn?' warn':'')), x=el('div','',t); d.appendChild(x); all.push([rank,d]); return x;};
   { const pre = P.reserve>0 ? base.rows.find(r=>r.y>0 && r.y<=base.fullRetY && r.total < P.reserve*r.defl-1) : null;
-    if(pre) alert(`還沒退休，大約在 ${ageWho(pre)}時，資產就會低於醫療／長照預備金 ${wan(P.reserve)}（今天的錢）。「退休後每月最多可以花」沒有把這段算進去，建議減少退休前的支出、降低預備金，或增加收入。`, true); }
+    if(pre) alert(1,`還沒退休，大約在 ${ageWho(pre)}時，資產就會低於醫療／長照預備金 ${wan(P.reserve)}（今天的錢）。建議減少退休前的支出、降低預備金，或增加收入。`, true); }
   const atRet = base.rows[Math.min(base.fullRetY, base.N)];
   const twoYears = (P.expPost||P.expPre)*2*Math.pow(1+P.inf, base.fullRetY);
-  if(atRet && atRet.cash > twoYears*1.5) alert(`退休時活存預計有 ${wan(real?atRet.cash/atRet.defl:atRet.cash)}${real?'（今天的錢）':''}，超過兩年生活費很多。活存利息很低，多的部分可以用「定期定額」轉去定存或股票。`);
-  if(sPick > postExp*1.2) alert('可以花的錢比填的支出多不少，代表其實不用那麼省，也可以考慮早一點退休。');
+  if(atRet && atRet.cash > twoYears*1.5) alert(8,`退休時活存預計有 ${wan(real?atRet.cash/atRet.defl:atRet.cash)}${real?'（今天的錢）':''}，超過兩年生活費很多。活存利息很低，多的部分可以用「定期定額」轉去定存或股票。`);
   { const nowSh = P.stock/Math.max(1,P.cash+P.td+P.stock);
     if(Math.max(nowSh, stockSh) >= 0.5){
       const y0=base.fullRetY, dA=P.dadAge+y0, mA=P.momAge+y0;
@@ -1115,48 +1308,39 @@ function render(){
       let stable=0; P.incomes.forEach(x=>{ if(x.kind==='work') return; const a=x.who==='mom'?mA:dA; if((x.from==null||a>=x.from)&&(x.to==null||a<=x.to)) stable+=x.annual; });
       let spend=P.expPost; (P.exps||[]).forEach(x=>{ const a=x.who==='mom'?mA:dA; if((x.from==null||a>=x.from)&&(x.to==null||a<=x.to)) spend+=x.annual; });
       const gap=spend-stable, retired=y0===0;
-      const items=[`${retired?'目前':'退休時'}股票約占 ${Math.round(Math.max(nowSh,stockSh)*100)}%，剛退休那幾年如果遇到股市大跌，被迫低點賣股付生活費，損失很難補回來。建議：`];
+      const items=[];
       if(!retired) items.push(`退休前 5 年開始分批降低股票比例，例如降到約 6 成，不要在退休那天一次賣。`);
       items.push(gap>0
         ? `準備 2～3 年的「安全桶」：退休後每年要從存款補的錢約 ${wan(gap)}（支出扣掉勞保等固定收入），所以安全桶約 ${wan(gap*2)}～${wan(gap*3)}，放活存或定存。股市大跌時先花這桶，不賣股；股市好時再賣股補滿。`
         : `你的固定收入大致夠付退休支出，股市大跌時盡量不要賣股，等回升再動用。`);
       items.push(`大跌那幾年先少花 1～2 成（旅遊、大筆花費延後），等股市回來再恢復。`);
       items.push(`不要全部轉定存：定存利率追不上通膨，30 年後購買力會縮水；高股息 ETF 也是股票，大跌一樣會跌，不能當安全桶。`);
-      const box=alert(items, true);
+      const box=alert(3,`${retired?'目前':'退休時'}股票約占 ${Math.round(Math.max(nowSh,stockSh)*100)}%。剛退休就遇到大跌、被迫低點賣股，很難補回來。`, true);
+      const more=el('details'), ul=el('ul'); more.appendChild(el('summary','','可以怎麼做 ▾')); items.forEach(z=>ul.appendChild(el('li','',z))); more.appendChild(ul); box.appendChild(more);
       const p=document.createElement('div'); p.style.marginTop='6px';
       const a=document.createElement('a'); a.href='rebalance.html'; a.textContent='用「資產再平衡計算器」算每項該買多少、賣多少 →';
-      p.appendChild(a); box.appendChild(p);
+      p.appendChild(a); more.appendChild(p);
     } }
   (P.single?['dad']:['dad','mom']).forEach(k=>{ const lp=S.lp[k], r=lpCalc(lp);
-    if(lp.has!=='no' && r.empty) alert(`還沒填${P.single?'':' '+nm(k)+' 的'}勞保年金。勞保年金通常是退休後最大的收入，沒填的話結果會低估很多；沒有勞保請選「沒有勞保」。`, true); });
+    if(lp.has!=='no' && r.empty) alert(2,`還沒填${P.single?'':' '+nm(k)+' 的'}勞保年金。勞保年金通常是退休後最大的收入，沒填的話結果會低估很多；沒有勞保請選「沒有勞保」。`, true); });
   { const sh=base.rows.filter(r=>r.y>0 && r.savePlan>0 && r.saveDone < r.savePlan*0.99);
     if(sh.length){ const a=sh[0], z=sh[sh.length-1]; const avg=sh.reduce((t,r)=>t+r.saveDone/r.defl*(1+P.inf),0)/sh.length, plan=sh.reduce((t,r)=>t+r.savePlan/r.defl*(1+P.inf),0)/sh.length;
-      alert(`${ageWho({dad:a.dad-1,mom:a.mom-1})}到 ${ageWho({dad:z.dad-1,mom:z.mom-1})}這段期間，收入扣掉支出、再留 6 個月支出後不夠存，定期定額每年平均只存到 ${wan(avg)}，比設定的 ${wan(plan)} 少（今天的錢）。`, true); } }
+      alert(4,`${ageWho({dad:a.dad-1,mom:a.mom-1})}到 ${ageWho({dad:z.dad-1,mom:z.mom-1})}這段期間，收入扣掉支出、再留 6 個月支出後不夠存，定期定額每年平均只存到 ${wan(avg)}，比設定的 ${wan(plan)} 少（今天的錢）。`, true); } }
   { const est=P.incomes.filter(x=>x.est && (x.who==='mom'?P.momRet-P.momAge:P.dadRet-P.dadAge)>=10);
-    if(est.length) alert('離退休還有 10 年以上：勞保投保薪資的上限很多年才調一次，以後領到的勞保，買得到的東西可能比現在算的少。自己多存一點比較穩。'); }
-  if(P.incomes.some(x=>x.kind==='lp') && !(S.incomes||[]).some(x=>x.kind!=='work' && n0(x.amt)>0)) alert('還沒填勞退。勞退是公司每月幫你提撥的退休金，跟勞保是兩筆不同的錢；知道金額的話，加在「其他收入」。');
-  if(!P.reserve) alert('沒有填醫療／長照預備金。年紀大了醫療和照護費用可能很高，建議至少保留一筆，在「想算更準」裡可以幫你估算。', true);
+    if(est.length) alert(6,'離退休還有 10 年以上：勞保投保薪資的上限很多年才調一次，以後領到的勞保，買得到的東西可能比現在算的少。自己多存一點比較穩。'); }
+  if(noLt&&!working) alert(7,'還沒填勞退（公司幫你提撥的退休金）。按月領的話，加在「其他收入」；已經一次領的，算在存款裡就好。');
+  if(!P.reserve) alert(5,'還沒留醫療／長照的錢。「想算更準」裡可以幫你估算。', true);
+  all.sort((a,b)=>a[0]-b[0]); A.replaceChildren(...all.slice(0,3).map(x=>x[1]));
+  if(all.length>3){ const d=el('details','adv'), g=el('div','alerts'); d.appendChild(el('summary','',`其他提醒 ${all.length-3} 則 ▾`)); g.append(...all.slice(3).map(x=>x[1])); d.appendChild(g); A.appendChild(d); }
+  add(`你填的平均是股票 ${pc(avg.rStock)}、物價 ${pc(avg.inf)}。為了運氣不好也撐得住，這裡故意算差一點：${assume}。這不是在預測股票只會賺這麼少。`);
+  add('「大約七八成的情況撐得到」是用虛構的人、隨機漲跌的股市模擬的，假設股票長期平均每年賺 5%、勞保照領。剛退休就連跌三年的話，會降到五成多；勞保變少、活得更久，也會變低。');
+  if(stockSh>0) add('股市大跌的隔年先少花 1 成，會更撐得住。');
+  add('每年回來重算、錢變少就跟著少花的人，比只算一次就照著花的人更撐得住。變多時先維持原本的花法，不用急著加。');
+  if(maxEarly>0){ if(P.incomes.some(x=>x.kind==='lp')) add('提早退休的話，勞保還是要等到你選的年紀才開始領。'+(P.incomes.some(x=>x.est)?'少掉的年資已經扣掉了。':'')+(P.incomes.some(x=>x.kind==='lp'&&!x.est)?'直接填金額的勞保沒辦法扣，實際會領比較少。':''));
+    add('剛退休就遇到股市大跌的話，最早退休的年紀還是可能不夠，所以別抓太緊。'); }
   add('活存每年都會至少保留 6 個月的支出當緊急預備金，不夠時從定存、再從股票補回來；多出來的錢留在活存，可以用定期定額轉去投資。');
   add('稅金：收入請填實際入帳的金額。退休後通常稅很少，勞保年金免稅；但存款利息、股利多的話，可能要繳所得稅或二代健保補充保費。');
-}
-
-function rowsEvery5(base){
-  const out=[]; base.rows.forEach(r=>{ if(r.y%5===0 || r.y===base.N) out.push(r); }); return out;
-}
-
-function tableAssets(base, P, real){
-  const t=$('tblAssets'); t.replaceChildren();
-  const th=document.createElement('thead'); const hr=document.createElement('tr');
-  [ageHead(),'活存','定存','股票','合計'].forEach(h=>{const e=document.createElement('th'); e.textContent=h; hr.appendChild(e);}); th.appendChild(hr); t.appendChild(th);
-  const tb=document.createElement('tbody');
-  rowsEvery5(base).forEach(r=>{
-    const d=real?r.defl:1; const tr=document.createElement('tr');
-    if(r.y===base.fullRetY) tr.className='hl';
-    if(r.total < P.reserve*r.defl-1) tr.className='neg';
-    const cells=[`${lab(r.dad,r.mom)}${r.y===0?'（現在）':''}${r.y===base.fullRetY&&r.y>0?(P.single?'（退休）':'（都退休）'):''}`, wan(r.cash/d), wan(r.td/d), wan(r.stock/d), wan(r.total/d)];
-    cells.forEach(c=>{const e=document.createElement('td'); e.textContent=c; tr.appendChild(e);}); tb.appendChild(tr);
-  });
-  t.appendChild(tb);
+  add('這是簡化的試算：股票用固定的保守報酬計算，沒有算稅、手續費和每年的漲跌，實際結果會有出入。這不是投資建議。');
 }
 
 function tableSpend(P, s, real){
@@ -1229,7 +1413,9 @@ function drawChart(base, P, real){
 }
 function niceStep(raw){ const p=Math.pow(10,Math.floor(Math.log10(raw))); const f=raw/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
 
-let rz; window.addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(render,150);});
+// 只在寬度變了才重畫：手機捲動時網址列縮放也會觸發 resize，重畫會把打開的說明收起來
+let rz, rw=window.innerWidth; window.addEventListener('resize',()=>{ if(window.innerWidth===rw) return; rw=window.innerWidth; clearTimeout(rz); rz=setTimeout(render,150);});
+$('charts').addEventListener('toggle',()=>{ if($('charts').open) render(); });
 fillInputs(); render();
 { // 以前填過「想算更準」裡的項目：保留，並在標題告訴使用者
   const has=v=>v!==''&&v!=null, n=[S.name1,S.name2,S.endAge,S.reserve,S.legacy,S.rCash,S.rTd,S.rStock,S.inf].filter(has).length
