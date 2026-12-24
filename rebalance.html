@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>資產再平衡計算器</title>
 <style>
 :root{
@@ -10,18 +11,7 @@
   --accent:#2b3488; --on-accent:#fff; --accent-soft:#eef0ff; --warn:#a80f3c; --warn-soft:#ffe3ea; --ok:#2f7d4f;
   --c1:#7fa6ea; --c2:#e3a33a; --c3:#2b3488; --res:#c4205a;
   --input:#f6f7ff;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#2b1a26; --card:#1b1c33; --ink:#eceeff; --mute:#b4b8dc; --line:#3c3f6b;
-    --accent:#c9ceff; --on-accent:#171a3d; --accent-soft:#25274a; --warn:#ffb0c6; --warn-soft:#4a1a2c; --ok:#79cf96;
-    --c1:#7fa6ea; --c2:#e9b65a; --c3:#aab2ff; --res:#ff9dbd; --input:#25274a;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#2b1a26; --card:#1b1c33; --ink:#eceeff; --mute:#b4b8dc; --line:#3c3f6b;
-  --accent:#c9ceff; --on-accent:#171a3d; --accent-soft:#25274a; --warn:#ffb0c6; --warn-soft:#4a1a2c; --ok:#79cf96;
-  --c1:#7fa6ea; --c2:#e9b65a; --c3:#aab2ff; --res:#ff9dbd; --input:#25274a;
+  color-scheme:only light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -249,7 +239,7 @@ label.f>.money{grid-column:1/-1}
 <body>
 <main>
   <nav class="pnav noprint" aria-label="切換頁面">
-    <a href="index.html">退休金試算</a>
+    <a href="index.html">退休存摺</a>
     <a href="rebalance.html" aria-current="page">資產再平衡</a>
   </nav>
   <header class="cover">
@@ -257,7 +247,7 @@ label.f>.money{grid-column:1/-1}
     <p class="lead">先分大類設好目標比例（例如台股、美股、現金），再填每一類裡持有的各檔金額，算出要買多少、賣多少才能回到目標。也可以只用這個月要投入的錢來調整，不用賣。</p>
   </header>
 
-  <div class="privacy"><div><b>你填的資料不會上傳。</b>所有計算都在這台手機或電腦上完成，數字和目標比例只存在這台裝置。唯一會連網的是抓美金匯率，不會帶出你填的任何東西；抓不到時可以自己填。</div></div>
+  <div class="privacy"><div><b>你填的資料不會上傳。</b>所有計算都在這台手機或電腦上完成，數字和目標比例只存在這台裝置。唯一會連網的是抓美金匯率，不會帶出你填的任何東西；抓不到時可以自己填。備份在「退休存摺」那頁，兩頁一起存。</div></div>
 
   <!-- 1 -->
   <section class="card">
@@ -319,7 +309,8 @@ label.f>.money{grid-column:1/-1}
 
     <h3 class="sec">補充說明</h3>
     <ul class="notes">
-      <li>偏離是用「百分點」算：目標 30%、門檻 5%，低於 25% 或高於 35% 才建議調整。常見做法是每年檢查一次，或用每月新資金慢慢拉回，減少賣出的手續費和稅。</li>
+      <li>偏離是用「百分點」算：目標 30%、門檻 5%，低於 25% 或高於 35% 才建議調整。目標很小的類別會自動收緊，例如目標 5%，低於 2.5% 或高於 7.5% 就會提醒。</li>
+      <li>建議一年檢查一次就好，平常把每月新資金買在不足的大類。這一頁的作用是不讓風險越放越大，不是多賺。用電腦模擬 20 年，股票目標 60% 的人：完全不調，最後多半變成七成多，極端時到九成；一年照這頁檢查一次，大多維持在 56～65%，平均三年才要賣一次。股市一路大漲時，調整的人反而會少賺一點。這是模擬，不是保證。</li>
       <li>一類裡的錢怎麼分到各檔：沒設類別內比例時，平均分給有勾「要買」的檔；要賣時，照各檔目前的金額比例賣。勾了「類別內也設比例」，就照你設的比例分。</li>
       <li>比例都換算成台幣來比。美金的檔，買賣金額用美金顯示，括號是約等於多少台幣。匯率是市場中間價，銀行實際換匯會差一點。</li>
       <li>賣出台股有證交稅（ETF 0.1%）和手續費；複委託賣出的獲利算海外所得。金額是估算，實際以下單時的價格和股數為準。</li>
@@ -403,9 +394,11 @@ const pcs=(v)=>pc(v,1).replace('.0%','%');
 const catName=(c,i)=>String(c.name||'').trim()||`大類 ${i+1}`;
 const holdName=(h,j)=>String(h.name||'').trim()||`第 ${j+1} 檔`;
 const thrOf=()=>{ const v=Number(S.thr); return (S.thr===''||S.thr==null||!isFinite(v)||v<0)?DEF_THR:v; };
+// 每一類的容許範圍：最多 ±thr，但不超過目標的一半（目標 5% 就是 ±2.5），免得小類別快歸零了還說沒事
+const limOf=(tp,thr)=>tp>0?Math.min(thr,tp/2):thr;
 const rate=()=>{ const r=n0(S.fx.rate); return r>0?r:0; };
 const fmtIn=(v,c)=>v===''||v==null?'':fmt(v,c==='USD'&&v%1?2:0);
-const toTwd=(amt,cur)=>{ const a=Math.max(0,n0(amt)); if(!a) return 0; if(cur!=='USD') return a; const r=rate(); return r?a*r:NaN; };
+const toTwd=(amt,cur)=>{ const a=Math.max(0,n0(amt)); if(!a) return 0; if(cur!=='USD') return Math.round(a); const r=rate(); return r?Math.round(a*r):NaN; };
 const holdTwd=(h)=>toTwd(h.amt,h.cur);
 const catTwd=(c)=>c.items.length ? c.items.reduce((s,h)=>s+holdTwd(h),0) : toTwd(c.amt,c.cur);
 const subOn=(c)=>c.sub && c.items.length>=2;
@@ -571,10 +564,11 @@ function buyOnly(c,t,N){
   c.forEach((ci,i)=>{ buys[i]=t[i]>0?Math.max(0,hi*t[i]-ci):0; });
   return buys;
 }
-// 四捨五入到元，並讓合計剛好等於 target
-function roundTo(arr,target){
-  const r=arr.map(v=>Math.round(v)); const diff=Math.round(target)-r.reduce((a,b)=>a+b,0);
-  if(diff!==0 && r.length){ let k=0; arr.forEach((v,i)=>{ if(Math.abs(v)>Math.abs(arr[k])) k=i; }); r[k]+=diff; }
+// 四捨五入到元，並讓合計剛好等於 target；差的幾元放在金額最大的那筆，但不會賣超過持有（held）
+function roundTo(arr,target,held){
+  const r=arr.map(v=>Math.round(v)); let diff=Math.round(target)-r.reduce((a,b)=>a+b,0);
+  const order=arr.map((v,i)=>i).sort((a,b)=>Math.abs(arr[b])-Math.abs(arr[a]));
+  for(const k of order){ if(!diff) break; const d=diff>0?diff:Math.max(diff,-(held[k]+r[k])); r[k]+=d; diff-=d; }
   return r;
 }
 // 把一類的買賣金額分到各檔
@@ -584,17 +578,17 @@ function splitCat(cat,T,full){
   const sumSp=subSum(cat);
   if(subOn(cat) && Math.abs(sumSp-100)<0.05){
     const s=hs.map(h=>Math.max(0,n0(h.sp))/100);
-    if(full){ const tot=c.reduce((a,b)=>a+b,0)+T; return {trades:roundTo(s.map((si,i)=>si*tot-c[i]),T), how:'sub'}; }
-    if(T>0) return {trades:roundTo(buyOnly(c,s,T),T), how:'sub'};
+    if(full){ const tot=c.reduce((a,b)=>a+b,0)+T; return {trades:roundTo(s.map((si,i)=>si*tot-c[i]),T,c), how:'sub'}; }
+    if(T>0) return {trades:roundTo(buyOnly(c,s,T),T,c), how:'sub'};
   }
   if(T>0){
     let el=hs.map((h,i)=>h.buy?i:-1).filter(i=>i>=0); if(!el.length) el=hs.map((h,i)=>i);
     const w=hs.map((h,i)=>el.includes(i)?T/el.length:0);
-    return {trades:roundTo(w,T), how:'even'};
+    return {trades:roundTo(w,T,c), how:'even'};
   }
   const tot=c.reduce((a,b)=>a+b,0);
   const w = tot>0 ? c.map(v=>T*v/tot) : c.map(()=>T/c.length);
-  return {trades:roundTo(w,T), how:'prop'};
+  return {trades:roundTo(w,T,c), how:'prop'};
 }
 
 function render(){
@@ -606,10 +600,10 @@ function render(){
     $('modeHint').textContent='不賣任何東西，只告訴你這筆錢該買哪些、各買多少：先補比例最不足的大類，盡量拉回目標。';
   } else {
     $('newLbl').textContent='這次有沒有新的錢要一起投入？（沒有就空白）';
-    $('newHint').textContent='例如這個月的定期定額或獎金。有填的話，會先用這筆錢補不足的大類，要賣的就會少一點。';
-    $('modeHint').textContent='有大類偏離超過門檻時，賣掉比例太高的、買進比例太低的，一次回到目標比例。';
+    $('newHint').textContent='例如這個月的定期定額或獎金。有填的話，會先用這筆錢補不足的大類，補得回來就不用賣。';
+    $('modeHint').textContent='有大類偏離超過門檻時，先看新的錢夠不夠補回來；不夠才賣掉比例太高的、買進比例太低的，一次回到目標比例。';
   }
-  $('thrHint').textContent = `例：目標 40%、門檻 ${thr}%，低於 ${Math.max(0,40-thr)}% 或高於 ${40+thr}% 才建議調整。`;
+  $('thrHint').textContent = `例：目標 40%、門檻 ${thr}%，低於 ${40-limOf(40,thr)}% 或高於 ${40+limOf(40,thr)}% 才建議調整。`+(thr>0?`目標不到 ${thr*2}% 的小類別，門檻自動改成目標的一半。`:'');
 
   const cats=S.cats.map((c,i)=>({name:catName(c,i), raw:c, c:catTwd(c), tp:Math.max(0,n0(c.tgt))}));
   const needFx=cats.some(x=>isNaN(x.c));
@@ -646,15 +640,18 @@ function render(){
   const T=C+N;
   const curP=cats.map(x=>C>0?x.c/C*100:0);
   const dev=cats.map((x,i)=>curP[i]-x.tp);
-  const over=dev.map(d=>C>0 && Math.abs(d)>thr+1e-9);
+  const lim=cats.map(x=>limOf(x.tp,thr));
+  const over=dev.map((d,i)=>C>0 && Math.abs(d)>lim[i]+1e-9);
   const nOver=over.filter(Boolean).length;
+  const buys=buyOnly(c,t,N);
+  const newFixes=N>0 && c.every((ci,i)=>Math.abs((ci+buys[i])/T*100-cats[i].tp)<=lim[i]+1e-9); // 新資金就補得回來，不用賣
 
   let trades, kind;
-  if(mode==='full' && nOver>0){ trades=roundTo(c.map((ci,i)=>t[i]*T-ci),N); kind='full'; }
-  else { trades=roundTo(buyOnly(c,t,N),N); kind= N>0?'buy':'none'; }
+  if(mode==='full' && nOver>0 && !newFixes){ trades=roundTo(c.map((ci,i)=>t[i]*T-ci),N,c); kind='full'; }
+  else { trades=roundTo(buys,N,c); kind= N>0?'buy':'none'; }
   const after=c.map((ci,i)=>ci+trades[i]);
   const afterP=after.map(v=>T>0?v/T*100:0);
-  const afterOverN=afterP.filter((p,i)=>Math.abs(p-cats[i].tp)>thr+1e-9).length;
+  const afterOverN=afterP.filter((p,i)=>Math.abs(p-cats[i].tp)>lim[i]+1e-9).length;
   const splits=cats.map((x,i)=>splitCat(x.raw,trades[i],kind==='full'));
   // 合計用各檔層級（類別內設比例時，同一類可能有買有賣）
   let buyTot=0, sellTot=0;
@@ -663,12 +660,13 @@ function render(){
   // 結論
   const big=document.createElement('b'); big.className='big'; const sub=document.createElement('div');
   V.replaceChildren();
-  if(kind==='full'){ V.className='verdict bad'; big.textContent=`有 ${nOver} 類偏離超過 ±${thr}%，建議調整`; sub.textContent=`賣出約 ${wan(sellTot)}、買進約 ${wan(buyTot)}（台幣），就能回到目標比例。`; }
+  if(kind==='full'){ V.className='verdict bad'; big.textContent=`有 ${nOver} 類超出容許範圍，建議調整`; sub.textContent=`賣出約 ${wan(sellTot)}、買進約 ${wan(buyTot)}（台幣），就能回到目標比例。`; }
   else if(kind==='buy'){
     V.className = afterOverN?'verdict bad':'verdict good';
-    if(mode==='full'){ big.textContent=`都在 ±${thr}% 內，不用賣`; sub.textContent=`這次的 ${wan(N)} 照下面買，先補比例不足的大類。`; }
-    else { big.textContent = nOver?`這 ${wan(N)} 先補比例不足的大類`:`都在 ±${thr}% 內，這 ${wan(N)} 照下面買`; sub.textContent = afterOverN?`買完後還有 ${afterOverN} 類超過門檻，只用新資金一次調不回來。`:'買完後每一類都在容許範圍內。'; }
-  } else { V.className='verdict good'; big.textContent=`都在 ±${thr}% 內，這次不用調整`; sub.textContent='比例還在容許範圍，繼續照計畫投入就好。'; }
+    if(mode==='full' && nOver){ big.textContent='用新的錢補就好，不用賣'; sub.textContent=`這次的 ${wan(N)} 照下面買，每一類就會回到容許範圍內。`; }
+    else if(mode==='full'){ big.textContent='都在容許範圍內，不用賣'; sub.textContent=`這次的 ${wan(N)} 照下面買，先補比例不足的大類。`; }
+    else { big.textContent = nOver?`這 ${wan(N)} 先補比例不足的大類`:`都在容許範圍內，這 ${wan(N)} 照下面買`; sub.textContent = afterOverN?`買完後還有 ${afterOverN} 類超過門檻，只用新資金一次調不回來。`:'買完後每一類都在容許範圍內。'; }
+  } else { V.className='verdict good'; big.textContent='都在容許範圍內，這次不用調整'; sub.textContent='比例還在容許範圍，繼續照計畫投入就好。'; }
   V.append(big,sub);
 
   // 數字
@@ -684,18 +682,21 @@ function render(){
   if(kind!=='full' && afterOverN){
     let need=0; cats.forEach((x,i)=>{ if(t[i]>0) need=Math.max(need,x.c/t[i]-C); });
     const zeroHeld=cats.some((x,i)=>t[i]===0 && x.c>0);
-    const names=cats.filter((x,i)=>Math.abs(afterP[i]-x.tp)>thr+1e-9).map(x=>x.name).join('、');
+    const names=cats.filter((x,i)=>Math.abs(afterP[i]-x.tp)>lim[i]+1e-9).map(x=>x.name).join('、');
     let msg=`買完後「${names}」還超出容許範圍。`;
     if(!zeroHeld && need>N) msg+=`不賣的話，總共要投入約 ${wan(need)} 才能完全回到目標；`;
     if(mode==='new') msg+='可以改用「賣多的、買少的」一次調回來，或接下來幾個月繼續用新資金補。';
     alert(msg,true);
   }
   if(mode==='new'){ const z=cats.filter((x,i)=>t[i]===0 && x.c>0); if(z.length) alert(`「${z.map(x=>x.name).join('、')}」目標是 0%，只用新資金不會讓它變少，要賣出才會降下來。`,true); }
+  // 一般最低手續費 20 元：不到 3,000 元的買賣，手續費就占 0.7% 以上
+  if(kind==='full'){ const s=[]; cats.forEach((x,i)=>{ const hs=x.raw.items, a=hs.length?splits[i].trades:[trades[i]]; a.forEach((v,j)=>{ if(Math.abs(v)>=1 && Math.abs(v)<3000) s.push(hs.length>1||(hs[0]&&String(hs[0].name||'').trim())?`${x.name}的${holdName(hs[j],j)}`:x.name); }); });
+    if(s.length) alert(`「${s.join('、')}」的買賣不到 3,000 元，手續費不划算，可以先不動，比例只會差一點點。`); }
   if(kind==='full') alert('賣出有手續費和稅，偏離不大時，也可以改用「只用新資金，不賣」慢慢補回來。');
 
   // 每類明細
   $('planWrap').hidden=false;
-  let max=0; cats.forEach((x,i)=>{ max=Math.max(max,curP[i],afterP[i],x.tp+thr); });
+  let max=0; cats.forEach((x,i)=>{ max=Math.max(max,curP[i],afterP[i],x.tp+lim[i]); });
   max=Math.min(100,Math.ceil(max*1.08/5)*5)||100;
   const sc=(v)=>Math.max(0,Math.min(100,v/max*100));
   const money=(v,cur)=>{ // 回傳 [主要金額, 小字]
@@ -714,10 +715,10 @@ function render(){
     const dl=document.createElement('div'); dl.className='d';
     dl.append(`目前 ${pc(curP[i])}`);
     if(C>0){ const f=document.createElement('span'); f.className=over[i]?'flag':''; f.textContent=`（${dev[i]>=0?'+':'−'}${Math.abs(Math.round(dev[i]*10)/10).toFixed(1)}）`; dl.append(f); }
-    dl.append(` → 調整後 ${pc(afterP[i])}｜目標 ${pcs(x.tp)}`);
+    dl.append(` → 調整後 ${pc(afterP[i])}｜目標 ${pcs(x.tp)}`+(lim[i]<thr?`（±${pcs(lim[i])}）`:''));
     const bars=document.createElement('div'); bars.className='bars';
     const mk=(lab,val,cls)=>{ const l=document.createElement('span'); l.textContent=lab; const tr=document.createElement('div'); tr.className='track';
-      const band=document.createElement('div'); band.className='band'; const lo=sc(Math.max(0,x.tp-thr)), hi=sc(x.tp+thr); band.style.left=lo+'%'; band.style.width=Math.max(0,hi-lo)+'%';
+      const band=document.createElement('div'); band.className='band'; const lo=sc(Math.max(0,x.tp-lim[i])), hi=sc(x.tp+lim[i]); band.style.left=lo+'%'; band.style.width=Math.max(0,hi-lo)+'%';
       const fl=document.createElement('div'); fl.className='fill '+cls; fl.style.width=sc(val)+'%';
       const tk=document.createElement('div'); tk.className='tick'; tk.style.left=`calc(${sc(x.tp)}% - 1px)`;
       tr.append(band,fl,tk); bars.append(l,tr); };
